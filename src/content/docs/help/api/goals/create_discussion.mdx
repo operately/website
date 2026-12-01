@@ -84,8 +84,7 @@ import CurlExampleBlock from "@components/CurlExampleBlock.jsx"
 
 | Field | Type | Required | Nullable |
 | --- | --- | --- | --- |
-| `discussion` | `comment_thread` object | Yes | No |
-| `activity_id` | `string` | Yes | No |
+| `discussion` | `discussion` object | Yes | No |
 
 
 ## cURL Example
@@ -96,34 +95,35 @@ import CurlExampleBlock from "@components/CurlExampleBlock.jsx"
 
 ```json
 {
-  "activity_id": "value",
   "discussion": {
     "__typename": "value",
-    "acknowledged_at": "2026-01-01T09:30:00Z",
-    "acknowledged_by": "<person>",
     "author": "<person>",
-    "can_comment": true,
+    "body": "value",
     "comments": [
       "<comment>"
     ],
     "comments_count": 123,
+    "goal": "<goal>",
     "id": "value",
     "inserted_at": "2026-01-01",
-    "message": "value",
     "notifications": [
       "<notification>"
     ],
+    "permissions": "<space_permissions>",
     "potential_subscribers": [
       "<subscriber>"
     ],
     "project": "<project>",
-    "project_permissions": "<project_permissions>",
+    "published_at": "2026-01-01",
     "reactions": [
       "<reaction>"
     ],
+    "scheduled_at": "2026-01-01",
     "space": "<space>",
+    "state": "draft",
     "subscription_list": "<subscription_list>",
-    "title": "value"
+    "title": "value",
+    "updated_at": "2026-01-01"
   }
 }
 ```
