@@ -123,14 +123,6 @@ import CurlExampleBlock from "@components/CurlExampleBlock.jsx"
 </tr>
 
 <tr>
-  <td style={{ whiteSpace: "nowrap" }}><code>include_archived</code></td>
-  <td style={{ whiteSpace: "normal" }}><code>boolean</code></td>
-  <td style={{ whiteSpace: "nowrap" }}>No</td>
-  <td style={{ whiteSpace: "nowrap" }}>Yes</td>
-  <td style={{ whiteSpace: "nowrap" }}>-</td>
-</tr>
-
-<tr>
   <td style={{ whiteSpace: "nowrap" }}><code>include_privacy</code></td>
   <td style={{ whiteSpace: "normal" }}><code>boolean</code></td>
   <td style={{ whiteSpace: "nowrap" }}>No</td>
@@ -160,7 +152,7 @@ import CurlExampleBlock from "@components/CurlExampleBlock.jsx"
 
 ## cURL Example
 
-<CurlExampleBlock client:load command={"curl --request GET \\\n  --url \"https://app.operately.com/api/external/v1/projects/list?goal_id=value&include_archived=true&include_champion=true&include_contributors=true&include_goal=true&include_last_check_in=true&include_milestones=true&include_privacy=true&include_retrospective=true&include_reviewer=true&include_space=true&only_my_projects=true&only_reviewed_by_me=true&space_id=value\" \\\n  --header \"Authorization: Bearer ${OPERATELY_API_TOKEN}\""} />
+<CurlExampleBlock client:load command={"curl --request GET \\\n  --url \"https://app.operately.com/api/external/v1/projects/list?goal_id=value&include_champion=true&include_contributors=true&include_goal=true&include_last_check_in=true&include_milestones=true&include_privacy=true&include_retrospective=true&include_reviewer=true&include_space=true&only_my_projects=true&only_reviewed_by_me=true&space_id=value\" \\\n  --header \"Authorization: Bearer ${OPERATELY_API_TOKEN}\""} />
 
 ## Response Example
 
@@ -170,7 +162,6 @@ import CurlExampleBlock from "@components/CurlExampleBlock.jsx"
     {
       "__typename": "value",
       "access_levels": "<access_levels>",
-      "archived_at": "2026-01-01",
       "champion": "<person>",
       "closed_at": "2026-01-01",
       "contributors": [
@@ -181,7 +172,6 @@ import CurlExampleBlock from "@components/CurlExampleBlock.jsx"
       "goal_id": "value",
       "id": "value",
       "inserted_at": "2026-01-01",
-      "is_archived": true,
       "is_outdated": true,
       "is_pinned": true,
       "last_check_in": "<project_check_in>",
