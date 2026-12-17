@@ -3,11 +3,13 @@ title: "Introduction to KPIs"
 description: "Learn how KPIs in Operately help a space track the numbers it cares about over time."
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+import { Steps } from '@astrojs/starlight/components';
 
 KPIs (key performance indicators) are the numbers a [space](/help/intro-to-spaces) tracks on a regular cadence. Each KPI has a name, a unit, a weekly or monthly cadence, and an optional champion. Over time you [log updates](/help/log-kpi-update) so the chart and history show how the metric is moving.
 
 Unlike [goal targets](/help/add-targets-to-goal), a KPI is not tied to a start value and a target value. It is a standing metric for the space: revenue, NPS, uptime, or whatever that team watches.
+
+You can use a KPI to [track a goal target](/help/add-targets-to-goal). For example, if your team already tracks monthly signups, you can use those readings to measure progress toward a goal of 1,000 signups a month.
 
 ## What you can do
 
@@ -23,6 +25,25 @@ Unlike [goal targets](/help/add-targets-to-goal), a KPI is not tied to a start v
 - From the KPI list, click a row to open that KPI's page. The breadcrumb **KPIs** takes you back to the list.
 
 If you do not see **KPIs** on the space home, a space manager can turn the tool on under **Configure tools**. See [Space tools](/help/space-tools).
+
+## View KPIs across the company
+
+Open the company [Work Map](/help/work-map-overview) and click **KPIs** above the table or timeline. If you don't see it, open **Display** and turn on **Show KPIs**.
+
+On **Company KPIs**, search by name or choose a space from **All spaces**. To see which KPIs your team uses to track a goal, select the goal by name. You can also choose **With active goals** or **Without active goals**. Click a KPI to see its readings and the goals it measures.
+
+## Pin KPIs to a Work Map
+
+You can pin up to three KPIs on each map.
+
+<Steps>
+1. Open the company or space Work Map.
+2. Click **Pin KPIs** or, if someone has already pinned a KPI, **Manage pins**.
+3. Search for a KPI and click the pin icon next to its name.
+4. Drag the pinned KPIs into the order you want. To unpin one, click its pin icon again.
+</Steps>
+
+Operately fills any open spots with the newest KPIs you can see. A KPI may still appear there after you unpin it. You can also pin or unpin KPIs on the company map from the **Work Map** column on **Company KPIs**.
 
 ## The KPI list
 
@@ -43,7 +64,3 @@ The sidebar has **Champion**, **Cadence**, **Unit**, **Notifications**, and **Ac
 ## Cadence and Review
 
 Each KPI uses **Weekly** or **Monthly** cadence. If a KPI has a champion, that person gets a Review item **Log update for** the KPI name when the current period does not have a value yet. Weekly periods run Monday through Sunday. Monthly periods follow the calendar month. See [View your due actions](/help/review-due-actions).
-
-<Aside>
-KPIs belong to a space. They are not listed on the company Work Map the way goals and projects are.
-</Aside>
