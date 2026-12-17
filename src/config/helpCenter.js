@@ -489,6 +489,10 @@ export default function helpCenterSidebar() {
           },
           { label: "Rename organization", link: "/help/rename-organization" },
           {
+            label: "Set up company policies",
+            link: "/help/company-policies",
+          },
+          {
             label: "Invite a team member",
             link: "/help/invite-team-member",
           },

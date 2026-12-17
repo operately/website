@@ -3,7 +3,7 @@ title: "Introduction to Work Maps"
 description: "Learn how Work Maps help you visualize and track all work across your company or within specific spaces."
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
 import ImageEnhancer from '@/components/ImageEnhancer.astro';
 
 <ImageEnhancer />
@@ -12,7 +12,7 @@ Work Maps show you everything that's happening in your company at a glance. They
 
 Goals in Operately work like OKRs (Objectives and Key Results) but with more flexibility. You can create simple goals or complex ones with multiple measurable targets. The key is having clear, measurable outcomes that drive your organization forward.
 
-![Screenshot: Work map with company, space, and my work views](./quick-tour/work-map.png)
+![Screenshot: Company Work Map with pinned KPIs and nested goals and projects](./company-work-map.png)
 
 ## What makes Work Maps special
 
@@ -30,38 +30,69 @@ Work Maps adapt to what you need to see:
 
 **My Work** — Personal dashboard. Shows everything you own or contribute to, regardless of which space it lives in. Your go-to for personal planning.
 
+Click **Work Map** in the top navigation bar to see goals and projects across your company. To focus on one space, open the space and click **Goals & Projects**.
+
 ## What you'll see in every Work Map
 
-Every Work Map shows the same information, just scoped differently:
+In **Table**, open **Display** and choose **Columns** to decide which details to show.
 
 - **Icons** tell you at a glance whether something is a goal (target icon) or project (document icon)
 - **Status** shows if work is on track, needs attention, or is at risk
-- **Progress bars** visualize completion — for goals, this sums up all their targets; for projects, it's based on milestones. Hover a goal's progress to see **Targets** and **Checklist** (or **No targets or checklist**).
+- **Progress bars** visualize completion — for goals, this sums up all their targets; for projects, it's based on milestones.
 - **Due dates** help you spot what's urgent or overdue
 - **Space** shows which team owns the work
 - **Champion** is the person responsible for making it happen
 - **Next step** tells you the immediate action needed
+- **Last check-in date** shows when someone last posted a check-in
 
 ## Planning work quickly
 
-The **+ Add new item** link at the bottom of any Work Map opens a quick planning dialog. This is where strategic planning becomes efficient. When you add a **Project**, you can choose a **Template** after you set the **Space**. See [Create a project](/help/create-project) and [Project templates](/help/project-templates).
+Click **Add work** and choose [Goal](/help/create-goal), [Project](/help/create-project), [Project from template…](/help/project-templates), or [KPI](/help/create-kpi). To add work under a specific goal, hover over its row in the table and click **Add**.
 
 Say you're planning Q4. You can quickly build out your entire quarterly roadmap: "Increase Revenue" as a goal, then within it "Launch Enterprise Plan" and "Optimize Pricing" as projects.
+
+Click **Due date** on a goal or project to change the date. With Full Access, you can also change the **Champion** and **Reviewer**.
 
 ## Navigating between views
 
 Work Maps are connected. Click on a space name to zoom into that team's work. Click on a champion's name to see their profile and all their work. Click on any goal or project name to dive into the details, discussions, and full context.
 
-The tabs at the top let you filter what you see: All work, just goals, just projects, paused work, or completed items. The "Goals" tab is particularly useful for strategic reviews — you can see the full hierarchy of how goals break down into sub-goals and projects.
+## Table and Timeline views
 
-## Table and Timeline views (projects)
+**Table** shows how goals and projects fit together. Click the arrow next to a goal to show or hide its subgoals and projects. Click a name to open the goal or project.
 
-On **Company Work Map** and **Space Work Map**, open the **projects** tab to switch **Work map view** between **Table** and **Timeline**.
+**Timeline** shows the same work by date. Choose **Weeks**, **Months**, or **Quarters** to change the scale. Click **Today** to return to the current date.
 
-- **Table** — The default list view with status, progress, and next steps.
-- **Timeline** — Places dated projects on a timeline for schedule-oriented planning.
+## Filter and sort your work
 
-<Aside>Work Maps update in real-time. When someone updates a project's progress or adds a new milestone, you'll see it reflected immediately across all views.</Aside>
+Click **Filter** to narrow down the map by work type, champion, status, or date. For example, to find completed projects, follow these steps.
+
+<Steps>
+1. Open **Filter** and choose **Work type**.
+2. Select **Projects**.
+3. Under **Lifecycle**, select **Completed** and clear any other selections.
+</Steps>
+
+You may still see a parent goal above a matching project so you can tell where it belongs.
+
+Open **Display** and use **Sort within each goal** to sort by name, due date, status, or progress. Turn on **Show KPIs** to see [KPIs above the map](/help/intro-to-kpis).
+
+Click **Reset view** to return to the map's default settings.
+
+You can also save a default view for everyone. For example, in the Marketing space, switch to **Timeline**, open **Display**, and choose **Set default view for Marketing**.
+
+## Organize goals and projects
+
+<Steps>
+1. Click **Organize** next to **Display**. On a phone, open **Actions** and choose **Organize**.
+2. Drag a goal or project up or down to change its position.
+3. If you can edit the goal or project, you can also change its parent by dropping it on another goal. To move it to the top level, drop it on **No parent goal**.
+4. Click **Save order** to share the new order, or **Cancel** to discard your changes.
+</Steps>
+
+<Aside>
+While you organize, Operately pauses your filters and shows active and paused work. The order you save applies to both the company and space Work Maps. Choose **Map order** under **Sort within each goal** to see it.
+</Aside>
 
 ## When to use each view
 

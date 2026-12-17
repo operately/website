@@ -1,0 +1,49 @@
+---
+title: Set up company policies
+description: Choose which contact details, profile pictures, and reporting relationships team members need to add to their profiles.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import ImageEnhancer from '@/components/ImageEnhancer.astro';
+
+<ImageEnhancer />
+
+Company owners and administrators can choose what team members need to share on their profiles. For example, you can ask everyone to add a work email address and select their manager.
+
+## How to open company policies
+
+<Steps>
+1. Click your organization name in the top navigation bar.
+2. Select **Company Admin**.
+3. Click **Set up company policies**.
+</Steps>
+
+![Screenshot: Company policies with the number of members who need to update their profiles](./company-policies.png)
+
+## Require contact details
+
+<Steps>
+1. Open **Contact requirements** and click **Edit requirements**.
+2. Under **Required contact methods**, select the ways your team should be able to reach each member.
+3. Click **Save**.
+</Steps>
+
+To stop requiring a contact method, clear its checkbox and click **Save**.
+
+## Require a profile picture
+
+Open **Profile picture requirement** and turn on **Require a profile picture**. Members who need a photo can [update their profile picture](/help/update-profile-picture).
+
+## Require a manager
+
+<Steps>
+1. Open **Reporting lines** and turn on **Require a manager**.
+2. If anyone in your company has no manager, click **Edit exemptions**.
+3. Select those people under **Exempt members** and click **Save**.
+</Steps>
+
+Operately uses each member's manager to build the [company org chart](/help/view-company-org-chart).
+
+## See who needs to update their profile
+
+Open a policy to see who's missing information and who already meets the requirement. Members with missing information see a reminder. They can click **Edit Profile** or **Update contact details** to [fill in their profile](/help/fill-in-personal-info).
