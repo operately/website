@@ -1,381 +1,220 @@
 ---
+import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import CopyButton from "../components/product/CopyButton.astro";
+import "../styles/product.css";
 
-const pageTitle = "Get in Touch";
-const pageDescription =
-  "Have a question or need help? Generate an email draft and send it to us directly.";
+const email = "hello@operately.com";
+const title = "Contact Operately";
+const description = "Contact the Operately team about your account, product questions, AI assistants and MCP, or commercial self-hosting.";
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const schema = {
+  "@type": "ContactPage", "@id": url + "#webpage", url, name: title, description,
+  isPartOf: { "@id": "https://operately.com/#website" },
+  about: { "@id": "https://operately.com/#organization" },
+};
+const topics = [
+  ["pre-signup", "Before I sign up", "Question before signing up"],
+  ["access", "Account access", "Account access help"],
+  ["user-question", "Using Operately", "Question about using Operately"],
+  ["bug", "Report a bug", "Bug report"],
+  ["feature", "Request a feature", "Feature request"],
+  ["ai-mcp", "AI assistants and MCP", "AI assistants and MCP support"],
+  ["commercial-license", "Commercial self-hosting", "Commercial self-hosted license"],
+  ["other", "Something else", "Question for Operately"],
+];
+const resources = [
+  ["Help center", "/help/"],
+  ["Plans and pricing", "/pricing/"],
+  ["Connect an AI assistant", "/ai/#mcp"],
+];
 ---
 
+<BaseLayout product title={title} description={description} schema={schema}
+  image="/images/social/card-summary-large.png" twitterCardType="summary_large_image">
+  <main class="wrap isolate antialiased">
+    <header>
+      <p class="label">Contact Operately</p>
+      <h1>Get in <span class="editorial">touch.</span></h1>
+      <p class="intro">Email our team directly or start a draft here. You’ll send it from your own email app.</p>
+      <div class="address">
+        <a id="contact-address" href={`mailto:${email}`}>{email}</a>
+        <CopyButton target="contact-address" label="Copy email address" />
+      </div>
+    </header>
+
+    <form id="contact-form" hidden>
+      <div>
+        <label for="help-type">What can we help you with?</label>
+        <div class="select">
+          <select id="help-type" name="help-type" required>
+            <option value="">Choose a topic</option>
+            {topics.map(([id, label, subject]) => (
+              <option value={id} data-subject={subject}>{label}</option>
+            ))}
+          </select>
+          <ChevronDown size={18} aria-hidden="true" />
+        </div>
+      </div>
+
+      <div>
+        <label for="message">Message <span>Optional</span></label>
+        <textarea id="message" name="message" rows="4" placeholder="What would you like us to know?"></textarea>
+      </div>
+
+      <div class="details">
+        <div>
+          <label for="email">Account email <span>Optional</span></label>
+          <input type="email" name="email" id="email" autocomplete="email" placeholder="you@company.com" />
+        </div>
+        <div>
+          <label for="org-url">Company URL <span>Optional</span></label>
+          <input type="text" name="org-url" id="org-url" inputmode="url" placeholder="Your Operately URL" />
+        </div>
+      </div>
+
+      <div>
+        <button type="submit" class="button" id="submit-button">
+          Open email draft <ArrowUpRight size={19} aria-hidden="true" />
+        </button>
+        <p class="hint">To <span>{email}</span></p>
+      </div>
+
+      <section id="email-draft" hidden aria-label="Email draft">
+        <h2>Prefer to copy the email?</h2>
+        <div class="line">
+          <strong>Subject</strong>
+          <CopyButton target="draft-subject" label="Copy subject" />
+        </div>
+        <p id="draft-subject"></p>
+        <div class="line">
+          <strong>Message</strong>
+          <CopyButton target="draft-body" label="Copy email body" />
+        </div>
+        <p id="draft-body"></p>
+      </section>
+    </form>
+
+    <aside>
+      <h2>Quick answers</h2>
+      {resources.map(([label, href]) => (
+        <a href={href}>{label} <ArrowRight size={18} aria-hidden="true" /></a>
+      ))}
+    </aside>
+  </main>
+</BaseLayout>
+
 <script>
-  const contactEmail = "hello@operately.com";
+  const form = document.querySelector<HTMLFormElement>("#contact-form")!;
+  const topic = form.querySelector<HTMLSelectElement>("#help-type")!;
+  const message = form.querySelector<HTMLTextAreaElement>("#message")!;
+  const email = form.querySelector<HTMLInputElement>("#email")!;
+  const company = form.querySelector<HTMLInputElement>("#org-url")!;
+  const draft = form.querySelector<HTMLElement>("#email-draft")!;
+  const subject = form.querySelector<HTMLElement>("#draft-subject")!;
+  const body = form.querySelector<HTMLElement>("#draft-body")!;
+  const recipient = document.querySelector<HTMLAnchorElement>("#contact-address")!;
 
-  const subjectByHelpType: Record<string, string> = {
-    access: "Account access help",
-    "pre-signup": "Question before signing up",
-    "user-question": "Question from an Operately user",
-    bug: "Bug report",
-    feature: "Feature request",
-    "ai-access": "Operately AI early access",
-    "commercial-license": "Commercial self-hosted license",
-    other: "Question for Operately",
-  };
-
-  function initContactForm() {
-    const form = document.getElementById("contact-form") as HTMLFormElement;
-    if (!form) return;
-
-    // Check for URL parameters to pre-select options
-    const urlParams = new URLSearchParams(window.location.search);
-    const helpType = urlParams.get("help-type");
-    if (helpType) {
-      const select = form.querySelector(
-        'select[name="help-type"]'
-      ) as HTMLSelectElement;
-      if (select) {
-        select.value = helpType;
-      }
-    }
-
-    const helpTypeSelect = form.querySelector(
-      'select[name="help-type"]'
-    ) as HTMLSelectElement;
-    const messageInput = form.querySelector(
-      'textarea[name="message"]'
-    ) as HTMLTextAreaElement;
-    const emailInput = form.querySelector(
-      'input[name="email"]'
-    ) as HTMLInputElement;
-    const orgUrlInput = form.querySelector(
-      'input[name="org-url"]'
-    ) as HTMLInputElement;
-    const draftPanel = document.getElementById("email-draft");
-    const draftSubject = document.getElementById(
-      "draft-subject"
-    ) as HTMLInputElement;
-    const draftBody = document.getElementById(
-      "draft-body"
-    ) as HTMLTextAreaElement;
-    const copySubjectButton = document.getElementById(
-      "copy-subject"
-    ) as HTMLButtonElement;
-    const copyBodyButton = document.getElementById(
-      "copy-body"
-    ) as HTMLButtonElement;
-
-    function getHelpTypeLabel() {
-      const selectedOption = helpTypeSelect.selectedOptions[0];
-      return selectedOption?.dataset.label || selectedOption?.text || "";
-    }
-
-    function buildDraft() {
-      const helpType = helpTypeSelect.value;
-      const helpTypeLabel = getHelpTypeLabel();
-      const subject = subjectByHelpType[helpType] || "Question for Operately";
-      const bodyLines = [
-        `Hi Operately team,`,
-        "",
-        `I need help with: ${helpTypeLabel || "[select a topic]"}`,
-        "",
-        messageInput.value || "[write your message here]",
-        "",
-        "Contact details:",
-        `Email: ${emailInput.value || "[your email]"}`,
-        `Organization URL: ${orgUrlInput.value || "[optional]"}`,
-      ];
-
-      return {
-        subject,
-        body: bodyLines.join("\n"),
-      };
-    }
-
-    function updateDraft() {
-      const draft = buildDraft();
-
-      draftSubject.value = draft.subject;
-      draftBody.value = draft.body;
-
-      if (helpTypeSelect.value) {
-        draftPanel?.classList.remove("hidden");
-      } else {
-        draftPanel?.classList.add("hidden");
-      }
-    }
-
-    function buildMailtoUrl() {
-      const draft = buildDraft();
-      return `mailto:${contactEmail}?subject=${encodeURIComponent(
-        draft.subject
-      )}&body=${encodeURIComponent(draft.body)}`;
-    }
-
-    function openEmailDraft() {
-      window.location.href = buildMailtoUrl();
-    }
-
-    async function copyText(value: string, button: HTMLButtonElement) {
-      if (navigator.clipboard) {
-        await navigator.clipboard.writeText(value);
-      } else {
-        const textarea = document.createElement("textarea");
-        textarea.value = value;
-        textarea.setAttribute("readonly", "");
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textarea);
-      }
-
-      const originalLabel = button.textContent;
-      button.textContent = "Copied";
-      window.setTimeout(() => {
-        button.textContent = originalLabel;
-      }, 1400);
-    }
-
-    copySubjectButton?.addEventListener("click", () => {
-      copyText(draftSubject.value, copySubjectButton);
-    });
-
-    copyBodyButton?.addEventListener("click", () => {
-      copyText(draftBody.value, copyBodyButton);
-    });
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      updateDraft();
-      if (helpTypeSelect.value) {
-        openEmailDraft();
-      }
-    });
-
-    form.addEventListener("input", updateDraft);
-    form.addEventListener("change", updateDraft);
-    updateDraft();
+  // Links in older releases still use the former early-access topic.
+  const requested = new URLSearchParams(location.search).get("help-type");
+  const selected = requested === "ai-access" ? "ai-mcp" : requested;
+  if (selected && Array.from(topic.options).some(option => option.value === selected)) {
+    topic.value = selected;
   }
 
-  document.addEventListener("DOMContentLoaded", initContactForm);
+  function updateDraft() {
+    const account = [
+      email.value.trim() && `Account email: ${email.value.trim()}`,
+      company.value.trim() && `Company URL: ${company.value.trim()}`,
+    ].filter(Boolean).join("\n");
+
+    draft.hidden = !topic.value;
+    subject.textContent = topic.selectedOptions[0]?.dataset.subject || "";
+    body.textContent = ["Hi Operately team,", message.value.trim(), account].filter(Boolean).join("\n\n");
+  }
+
+  form.addEventListener("input", updateDraft);
+  form.addEventListener("change", updateDraft);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    updateDraft();
+    const subjectParam = encodeURIComponent(subject.textContent!);
+    const bodyParam = encodeURIComponent(body.textContent!.replaceAll("\n", "\r\n"));
+    window.location.href = `${recipient.href}?subject=${subjectParam}&body=${bodyParam}`;
+  });
+  updateDraft();
+  form.hidden = false;
 </script>
 
 <style>
-  :global(body) {
-    background: #fff;
+  main.wrap {
+    max-width: 1080px;
+    display: grid;
+    grid-template-columns: 38% 54%;
+    grid-template-rows: auto 1fr;
+    justify-content: space-between;
+    align-items: start;
+    padding-block: 72px 96px;
+    row-gap: 38px;
+  }
+  h1 { font-size: clamp(50px, 5vw, 68px); font-weight: 650; line-height: 1.08; letter-spacing: -.052em; margin-top: 14px; }
+  .intro { font-size: 20px; color: var(--muted); margin-top: 18px; text-wrap: pretty; }
+  .address, .line, aside a { display: flex; align-items: center; gap: 6px; }
+  .address { margin-top: 12px; font-size: 21px; font-weight: 570; letter-spacing: -.025em; }
+  .address a { color: #064ed2; }
+  .address a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  h2 { font-size: 19px; font-weight: 610; letter-spacing: -.025em; }
+  aside { max-width: 350px; }
+  aside h2 { margin-bottom: 10px; }
+  aside a { min-height: 48px; justify-content: space-between; color: var(--muted); border-top: 1px solid var(--line); }
+  aside a:hover { color: var(--blue); }
+  form {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    background: white;
+    padding: 32px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+  }
+  form:not([hidden]) { display: grid; gap: 22px; }
+  label, .line strong { display: block; font-size: 16px; font-weight: 590; letter-spacing: -.02em; }
+  label span { color: #586272; font-size: 13px; font-weight: 440; letter-spacing: 0; margin-left: 4px; }
+  .select { display: grid; align-items: center; grid-template-columns: 1fr 40px; }
+  .select :global(svg) { pointer-events: none; grid-column: 2; grid-row: 1; justify-self: center; }
+  select, textarea, input {
+    display: block;
+    background: white;
+    border: 1px solid #b8c0cb;
+    border-radius: 8px;
+    min-width: 0;
+    width: 100%;
+    padding: 11px 12px;
+    font-size: 16px;
+  }
+  label + * { margin-top: 7px; }
+  textarea { resize: vertical; min-height: 116px; }
+  select { grid-column: 1 / -1; grid-row: 1; appearance: none; padding-right: 36px; cursor: pointer; }
+  select:focus, textarea:focus, input:focus { outline: 2px solid var(--blue); outline-offset: -1px; }
+  ::placeholder { color: #636d7b; }
+  .details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .button { background: #161b26; color: white; cursor: pointer; width: 100%; }
+  .hint { margin-top: 10px; color: var(--muted); font-size: 14px; text-align: center; }
+  .hint span { font-weight: 560; }
+  #email-draft { border-top: 1px solid var(--line); padding-top: 20px; min-width: 0; }
+  .line { justify-content: space-between; margin-top: 6px; }
+  #email-draft p { color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 959px) {
+    main.wrap { grid-template-columns: 100%; padding-block: 36px 58px; row-gap: 26px; }
+    form { grid-column: auto; grid-row: auto; }
+    aside { max-width: none; }
+  }
+  @media (max-width: 639px) {
+    main.wrap { padding-top: 26px; row-gap: 18px; }
+    .intro { font-size: 17px; margin-top: 12px; }
+    .address { font-size: 18px; margin-top: 4px; }
+    form { padding: 0; border: none; background: transparent; }
+    form:not([hidden]) { gap: 18px; }
+    .details { grid-template-columns: 100%; }
+    aside { margin-top: 16px; }
   }
 </style>
-
-<BaseLayout
-  title={pageTitle}
-  description={pageDescription}
-  image={"/images/social/card-summary-large.png"}
-  twitterCardType="summary_large_image"
->
-  <main class="overflow-x-hidden bg-white px-4 py-12 sm:px-6 sm:py-24 lg:px-8">
-    <div class="mx-auto max-w-2xl text-center">
-      <h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
-        {pageTitle}
-      </h1>
-      <p
-        class="mx-auto mt-4 max-w-[32ch] text-base leading-7 text-gray-600 sm:max-w-xl sm:text-lg sm:leading-8"
-      >
-        {pageDescription}
-      </p>
-    </div>
-
-    <div class="mx-auto w-full max-w-xl">
-      <form
-        id="contact-form"
-        class="mx-auto mt-8 box-border w-full rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:mt-14 sm:p-6"
-      >
-        <div class="grid grid-cols-1 gap-y-5">
-          <div class="sm:col-span-2">
-            <label
-              for="help-type"
-              class="block text-base font-semibold leading-6 text-gray-900"
-            >
-              What can we help you with?<span class="text-red-600">*</span>
-              <span class="mt-1 block text-sm font-normal leading-6 text-gray-500"
-                >Let us know what brought you here</span
-              >
-            </label>
-            <div class="mt-2.5">
-              <select
-                id="help-type"
-                name="help-type"
-                class="box-border block w-full min-w-0 rounded-md border-0 bg-white py-3 pl-3 pr-10 text-base text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-gray-900"
-                required
-              >
-                <option value="">Select an option</option>
-                <option value="access" data-label="I can't access my account"
-                  >I can't access my account</option
-                >
-                <option
-                  value="pre-signup"
-                  data-label="I have a question before I sign up"
-                  >I have a question before I sign up</option
-                >
-                <option
-                  value="user-question"
-                  data-label="I'm a registered user and have a question"
-                  >I'm a registered user and have a question</option
-                >
-                <option value="bug" data-label="I think something's broken"
-                  >I think something's broken</option
-                >
-                <option value="feature" data-label="I have a feature request"
-                  >I have a feature request</option
-                >
-                <option
-                  value="ai-access"
-                  data-label="I want early access to Operately AI"
-                  >I want early access to Operately AI</option
-                >
-                <option
-                  value="commercial-license"
-                  data-label="I'm interested in commercial self-hosted license"
-                  >I'm interested in commercial self-hosted license</option
-                >
-                <option value="other" data-label="Something else"
-                  >Something else</option
-                >
-              </select>
-            </div>
-          </div>
-
-          <div class="sm:col-span-2">
-            <label
-              for="message"
-              class="block text-base font-semibold leading-6 text-gray-900"
-            >
-              Tell us more
-              <span class="mt-1 block text-sm font-normal leading-6 text-gray-500"
-                >Optional context for the email draft</span
-              >
-            </label>
-            <div class="mt-2.5">
-              <textarea
-                id="message"
-                name="message"
-                rows="5"
-                class="box-border block min-h-32 w-full min-w-0 resize-y rounded-md border-0 px-3 py-3 text-base text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-gray-900 sm:min-h-40"
-                placeholder="Share the details of your question or issue..."
-              ></textarea>
-            </div>
-          </div>
-
-          <div class="sm:col-span-2">
-            <label
-              for="email"
-              class="block text-base font-semibold leading-6 text-gray-900"
-            >
-              Your email
-              <span class="mt-1 block text-sm font-normal leading-6 text-gray-500"
-                >Optional, if you want it included in the draft body</span
-              >
-            </label>
-            <div class="mt-2.5">
-              <input
-                type="email"
-                name="email"
-                id="email"
-                class="box-border block w-full min-w-0 rounded-md border-0 px-3.5 py-3 text-base text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-gray-900"
-                placeholder="you@company.com"
-              />
-            </div>
-          </div>
-
-          <div class="sm:col-span-2">
-            <label
-              for="org-url"
-              class="block text-base font-semibold leading-6 text-gray-900"
-            >
-              Your organization URL
-              <span class="mt-1 block text-sm font-normal leading-6 text-gray-500"
-                >Help us locate your account if you're a user</span
-              >
-            </label>
-            <div class="mt-2.5">
-              <input
-                type="text"
-                id="org-url"
-                name="org-url"
-                class="box-border block w-full min-w-0 rounded-md border-0 px-3 py-3 text-base text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-gray-900"
-                placeholder="https://app.operately.com/my-org-0plx"
-              />
-            </div>
-          </div>
-        </div>
-
-        <section
-          id="email-draft"
-          class="hidden mt-8 border-t border-gray-200 pt-6"
-          aria-live="polite"
-        >
-          <div>
-            <label
-              for="draft-subject"
-              class="block text-sm font-semibold leading-6 text-gray-900"
-            >
-              Subject
-            </label>
-            <div class="relative mt-2">
-              <input
-                id="draft-subject"
-                type="text"
-                readonly
-                class="box-border block w-full min-w-0 rounded-md border-0 bg-white px-3.5 py-2.5 pr-20 text-sm text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300"
-              />
-              <button
-                id="copy-subject"
-                type="button"
-                class="absolute right-2 top-1/2 min-w-12 -translate-y-1/2 rounded px-2 py-1 text-center text-xs font-semibold text-gray-500 hover:bg-gray-100 hover:text-gray-900"
-                aria-label="Copy subject"
-              >
-                Copy
-              </button>
-            </div>
-          </div>
-
-          <div class="mt-6">
-            <label
-              for="draft-body"
-              class="block text-sm font-semibold leading-6 text-gray-900"
-            >
-              Email body
-            </label>
-            <div class="relative mt-2">
-              <textarea
-                id="draft-body"
-                rows="8"
-                readonly
-                class="box-border block w-full min-w-0 rounded-md border-0 bg-white px-3.5 pb-2.5 pl-3.5 pr-20 pt-10 text-sm text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300"
-              ></textarea>
-              <button
-                id="copy-body"
-                type="button"
-                class="absolute right-2 top-2 min-w-12 rounded px-2 py-1 text-center text-xs font-semibold text-gray-500 hover:bg-gray-100 hover:text-gray-900"
-                aria-label="Copy email body"
-              >
-                Copy
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <div class="mt-8">
-          <button
-            type="submit"
-            id="submit-button"
-            class="w-full rounded-md bg-gray-900 px-3.5 py-3.5 text-base font-semibold text-white shadow-sm hover:bg-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
-          >
-            Open email draft
-          </button>
-          <p class="mt-3 text-sm leading-6 text-gray-500">
-            Opens your email app with the generated subject and body.
-          </p>
-        </div>
-      </form>
-    </div>
-  </main>
-</BaseLayout>
