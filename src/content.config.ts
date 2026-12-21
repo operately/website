@@ -22,7 +22,10 @@ const releasesCollection = defineCollection({
 });
 
 const libraryCollection = defineCollection({
-  loader: glob({ pattern: "*.mdx", base: "./src/content/library" }),
+  // Loading the MDX also bundles its interactive demos, even without public routes.
+  loader: import.meta.env.DEV
+    ? glob({ pattern: "*.mdx", base: "./src/content/library" })
+    : async () => [],
   schema: z.object({
     title: z.string(),
     description: z.string(),

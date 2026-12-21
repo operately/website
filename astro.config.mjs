@@ -47,6 +47,21 @@ export default defineConfig({
     },
   },
   integrations: [
+    {
+      name: "local-library",
+      hooks: {
+        "astro:config:setup"({ command, injectRoute }) {
+          // Keep the unfinished Library out of builds, sitemaps and search indexes.
+          if (command !== "dev") return;
+          for (const page of ["index", "[...slug]", "templates/index", "templates/[slug]", "templates/[slug]/preview"]) {
+            injectRoute({
+              pattern: `/library/${page}`.replace(/\/index$/, ""),
+              entrypoint: `./src/pages/_library/${page}.astro`,
+            });
+          }
+        },
+      },
+    },
     react(),
     sitemap(),
     starlight(helpCenterSidebar()),
