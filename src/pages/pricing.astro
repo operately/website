@@ -1,401 +1,254 @@
 ---
+import { ArrowRight, HardDrive, Headphones, Users, Handshake, Plus } from "lucide-react";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/product.css";
 
-const pageTitle = "Pricing";
-const pageDescription =
-  "Simple, transparent pricing for teams of all sizes. Start free, scale as you grow. No per-seat fees, no hidden costs.";
+const signUpUrl = import.meta.env.SIGN_UP_URL || import.meta.env.PUBLIC_SIGN_UP_URL || "https://app.operately.com/sign_up";
+const plans = [
+  { name: "Free", members: 10, monthly: 0, yearly: 0, storage: "10 GB", support: "Community" },
+  { name: "Pro", members: 30, monthly: 49, yearly: 492, storage: "100 GB", support: "Priority" },
+  { name: "Business", members: 100, monthly: 149, yearly: 1488, storage: "500 GB", support: "Dedicated" },
+  { name: "Unlimited", members: null, monthly: 249, yearly: 2496, storage: "1 TB", support: "Dedicated" },
+];
 
-import { Check } from "lucide-react";
+function signup(plan: string, period: string) {
+  if (plan === "Free") return signUpUrl;
 
-const signUpUrl = import.meta.env.PUBLIC_SIGN_UP_URL;
+  // Signup passes the return path through email and Google authentication.
+  const intent = new URLSearchParams({ plan: plan.toLowerCase(), billing_period: period });
+  const url = new URL(signUpUrl);
+  url.searchParams.set("redirect_to", `/billing/intent?${intent}`);
+  return url.href;
+}
 ---
 
 <BaseLayout
-  title={pageTitle}
-  description={pageDescription}
-  image={"/images/social/card-summary-large.png"}
+  product
+  title="Pricing"
+  description="Compare Operately Cloud plans. Free for up to 10 people, then one flat price for your team from $49 a month. No per-seat fees."
+  image="/images/social/card-summary-large.png"
   twitterCardType="summary_large_image"
 >
-  <main class="bg-[#FAFAF8] py-8 sm:py-16">
-    <div class="mx-auto max-w-7xl px-6 lg:px-8">
-      {/* Header */}
-      <div class="mx-auto max-w-4xl text-center">
-        <h1 class="text-base/7 font-semibold text-operately-blue">Pricing</h1>
-        <p
-          class="mt-2 text-balance text-5xl font-semibold tracking-tight text-gray-900 sm:text-6xl"
-        >
-          Flat pricing, no per-seat fees
+  <main class="isolate antialiased">
+    <section class="wrap pricing" aria-labelledby="pricing-title">
+      <header>
+        <p class="label">Operately Cloud pricing</p>
+        <h1 id="pricing-title">One price for <span class="editorial">your whole team.</span></h1>
+        <p class="lead">Start free with up to 10 people. No per-seat fees on any plan.</p>
+      </header>
+
+      <fieldset>
+        <legend class="sr-only">Billing cycle</legend>
+        <label>
+          <input type="radio" class="sr-only" name="billing" value="monthly" checked />
+          Monthly
+        </label>
+        <label>
+          <input type="radio" class="sr-only" name="billing" value="yearly" aria-describedby="savings" />
+          Yearly
+        </label>
+        <p class="note" id="savings">
+          <svg aria-hidden="true" width="46" viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M43 5Q30 23 4 11M14 6L3 11L10 21" />
+          </svg>
+          About two months free
         </p>
-        <p
-          class="mx-auto mt-6 max-w-2xl text-pretty text-center text-lg font-medium text-gray-600 sm:text-xl/8"
-        >
-          One price for your whole team. Add people without adding costs.
-        </p>
-      </div>
+      </fieldset>
 
-      {/* Annual/Monthly Toggle */}
-      <div class="mt-12 flex justify-center">
-        <div class="flex items-center justify-between gap-3">
-          <div
-            id="toggle-container"
-            class="group relative inline-flex w-11 shrink-0 rounded-full bg-gray-200 p-0.5 transition-colors duration-200 ease-in-out"
-          >
-            <span
-              id="toggle-slider"
-              class="size-5 rounded-full bg-white shadow-xs ring-1 ring-gray-900/5 transition-transform duration-200 ease-in-out"
-            ></span>
-            <input
-              id="annual-billing"
-              type="checkbox"
-              name="annual-billing"
-              aria-labelledby="annual-billing-label"
-              aria-describedby="annual-billing-description"
-              class="absolute inset-0 appearance-none focus:outline-none"
-              onchange="togglePricing(this.checked ? 'annual' : 'monthly')"
-            />
-          </div>
-
-          <div class="text-sm">
-            <label id="annual-billing-label" class="font-medium text-gray-900"
-              >Annual billing</label
-            >
-            <span id="annual-billing-description" class="text-gray-500"
-              >(two months free)</span
-            >
-          </div>
+      <div class="comparison">
+        <div class="plans">
+          {plans.map((plan) => (
+            <section class="plan" aria-labelledby={plan.name}>
+              <div class="name">
+                <h2 id={plan.name}>{plan.name}</h2>
+                {plan.name === "Pro" && <span>Most popular</span>}
+              </div>
+              {(plan.yearly ? ["monthly", "yearly"] : ["free"]).map((period) => (
+                <div class:list={["offer", period]}>
+                  <p class="rate tabular-nums">
+                    <strong>${period === "yearly" ? plan.yearly / 12 : plan.monthly}</strong> / month
+                  </p>
+                  <p class="terms">
+                    {period === "free" ? "No credit card needed" : period === "yearly"
+                      ? `$${plan.yearly.toLocaleString("en-US")} billed yearly` : "Billed monthly"}
+                  </p>
+                  <a class:list={["button", { primary: plan.name === "Pro" }]} href={signup(plan.name, period)}>
+                    {period === "free" ? "Start free" : `Choose ${plan.name}`}
+                  </a>
+                </div>
+              ))}
+              <ul role="list">
+                <li><Users aria-hidden="true" /> {plan.members ? `Up to ${plan.members} members` : "Unlimited members"}</li>
+                <li><HardDrive aria-hidden="true" /> {plan.storage} storage</li>
+                <li><Headphones aria-hidden="true" /> {plan.support} support</li>
+                {plan.name === "Unlimited" && <li><Handshake aria-hidden="true" /> Custom onboarding</li>}
+              </ul>
+            </section>
+          ))}
+        </div>
+        <div class="included">
+          <p><strong>Every plan includes</strong> goals and OKRs, projects, KPIs, check-ins, discussions, and docs.</p>
+          <a class="link" href="/features/">See all features <ArrowRight size={18} aria-hidden="true" /></a>
         </div>
       </div>
+      <p class="storage">All prices in USD. Add 1 TB of storage to any plan for $49/month.</p>
+    </section>
 
-      {/* Pricing Tiers */}
-      <div
-        class="isolate mx-auto mt-16 grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4"
-      >
-        {/* Free Plan */}
-        <div class="rounded-3xl p-8 ring-1 ring-gray-200 shadow-md">
-          <div class="flex items-center justify-between gap-x-4">
-            <h3 class="text-lg/8 font-semibold text-gray-900">Free</h3>
-          </div>
-          <p class="mt-4 text-sm/6 text-gray-800">
-            For small teams getting started
-          </p>
-          <p class="mt-6 flex items-baseline gap-x-1">
-            <span class="text-4xl font-semibold tracking-tight text-gray-900"
-              >$0</span
-            >
-            <span class="text-sm/6 font-semibold text-gray-600">/month</span>
-          </p>
-
-          <ul
-            role="list"
-            class="mt-8 space-y-3 text-sm/6 text-gray-800"
-          >
-            <li class="flex gap-x-3">
-              <Check className="h-6 w-5 flex-none text-operately-blue" />
-              Up to 10 users
-            </li>
-            <li class="flex gap-x-3">
-              <Check className="h-6 w-5 flex-none text-operately-blue" />
-              10 GB storage
-            </li>
-            <li class="flex gap-x-3">
-              <Check className="h-6 w-5 flex-none text-operately-blue" />
-              All core features
-            </li>
-            <li class="flex gap-x-3">
-              <Check className="h-6 w-5 flex-none text-operately-blue" />
-              Community support
-            </li>
-          </ul>
-          <a
-            href={signUpUrl + "?plan=free"}
-            class="mt-8 block rounded-md border border-gray-300 px-3 py-2 text-center text-sm/6 font-semibold text-gray-900 hover:border-gray-900 transition-colors"
-          >
-            Get started
-          </a>
-        </div>
-
-        {/* Pro Plan */}
-        <div
-          class="rounded-3xl p-8 ring-2 ring-operately-blue shadow-2xl"
-        >
-          <div class="flex items-center justify-between gap-x-4">
-            <h3 class="text-lg/8 font-semibold text-operately-blue">Pro</h3>
-            <p
-              class="rounded-full bg-operately-blue/10 px-2.5 py-1 text-xs/5 font-semibold text-operately-blue"
-            >
-              Most popular
-            </p>
-          </div>
-          <p class="mt-4 text-sm/6 text-gray-800">For growing teams</p>
-          <p class="mt-6 flex items-baseline gap-x-1">
-            <span
-              class="text-4xl font-semibold tracking-tight text-gray-900"
-              id="pro-price">$49</span
-            >
-            <span class="text-sm/6 font-semibold text-gray-600">/month</span>
-          </p>
-
-          <ul
-            role="list"
-            class="mt-8 space-y-3 text-sm/6 text-gray-800"
-          >
-            <li class="flex gap-x-3">
-              <Check className="h-6 w-5 flex-none text-operately-blue" />
-              Up to 30 users
-            </li>
-            <li class="flex gap-x-3">
-              <Check className="h-6 w-5 flex-none text-operately-blue" />
-              100 GB storage
-            </li>
-            <li class="flex gap-x-3">
-              <Check className="h-6 w-5 flex-none text-operately-blue" />
-              All core features
-            </li>
-            <li class="flex gap-x-3">
-              <Check className="h-6 w-5 flex-none text-operately-blue" />
-              Priority support
-            </li>
-          </ul>
-          <a
-            href={signUpUrl + "?plan=pro"}
-            class="mt-8 block rounded-md bg-gray-900 px-3 py-2 text-center text-sm/6 font-semibold text-white shadow-sm hover:bg-gray-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-operately-blue transition-colors"
-          >
-            Get started
-          </a>
-        </div>
-
-        {/* Business Plan */}
-        <div class="rounded-3xl p-8 ring-1 ring-gray-200 shadow-md">
-          <div class="flex items-center justify-between gap-x-4">
-            <h3 class="text-lg/8 font-semibold text-gray-900">Business</h3>
-          </div>
-          <p class="mt-4 text-sm/6 text-gray-800">
-            For established organizations
-          </p>
-          <p class="mt-6 flex items-baseline gap-x-1">
-            <span
-              class="text-4xl font-semibold tracking-tight text-gray-900"
-              id="business-price">$149</span
-            >
-            <span class="text-sm/6 font-semibold text-gray-600">/month</span>
-          </p>
-
-          <ul
-            role="list"
-            class="mt-8 space-y-3 text-sm/6 text-gray-800"
-          >
-            <li class="flex gap-x-3">
-              <Check className="h-6 w-5 flex-none text-operately-blue" />
-              Up to 100 users
-            </li>
-            <li class="flex gap-x-3">
-              <Check className="h-6 w-5 flex-none text-operately-blue" />
-              500 GB storage
-            </li>
-            <li class="flex gap-x-3">
-              <Check className="h-6 w-5 flex-none text-operately-blue" />
-              All core features
-            </li>
-            <li class="flex gap-x-3">
-              <Check className="h-6 w-5 flex-none text-operately-blue" />
-              Dedicated support
-            </li>
-          </ul>
-          <a
-            href={signUpUrl + "?plan=business"}
-            class="mt-8 block rounded-md border border-gray-300 px-3 py-2 text-center text-sm/6 font-semibold text-gray-900 hover:border-gray-900 transition-colors"
-          >
-            Get started
-          </a>
-        </div>
-
-        {/* Unlimited Plan */}
-        <div class="rounded-3xl p-8 ring-1 ring-gray-200 shadow-md">
-          <div class="flex items-center justify-between gap-x-4">
-            <h3 class="text-lg/8 font-semibold text-gray-900">Unlimited</h3>
-          </div>
-          <p class="mt-4 text-sm/6 text-gray-800">
-            For large teams, no limits
-          </p>
-          <p class="mt-6 flex items-baseline gap-x-1">
-            <span
-              class="text-4xl font-semibold tracking-tight text-gray-900"
-              id="unlimited-price">$249</span
-            >
-            <span class="text-sm/6 font-semibold text-gray-600">/month</span>
-          </p>
-
-          <ul
-            role="list"
-            class="mt-8 space-y-3 text-sm/6 text-gray-800"
-          >
-            <li class="flex gap-x-3">
-              <Check className="h-6 w-5 flex-none text-operately-blue" />
-              Unlimited users
-            </li>
-            <li class="flex gap-x-3">
-              <Check className="h-6 w-5 flex-none text-operately-blue" />
-              1 TB storage
-            </li>
-            <li class="flex gap-x-3">
-              <Check className="h-6 w-5 flex-none text-operately-blue" />
-              All core features
-            </li>
-            <li class="flex gap-x-3">
-              <Check className="h-6 w-5 flex-none text-operately-blue" />
-              Dedicated support
-            </li>
-            <li class="flex gap-x-3">
-              <Check className="h-6 w-5 flex-none text-operately-blue" />
-              Custom onboarding
-            </li>
-          </ul>
-          <a
-            href={signUpUrl + "?plan=unlimited"}
-            class="mt-8 block rounded-md border border-gray-300 px-3 py-2 text-center text-sm/6 font-semibold text-gray-900 hover:border-gray-900 transition-colors"
-          >
-            Get started
-          </a>
-        </div>
+    <section class="wrap faq" aria-labelledby="faq-title">
+      <div>
+        <h2 class="heading" id="faq-title">Pricing questions</h2>
+        <a class="link" href="/contact/">Talk to us <ArrowRight size={18} aria-hidden="true" /></a>
       </div>
-
-      {/* Storage add-on */}
-      <div class="mx-auto mt-10 max-w-6xl text-center">
-        <p class="text-sm text-gray-600">
-          Need more storage? Add 1 TB for $49/month to any plan.
-        </p>
+      <div>
+        <details open>
+          <summary>How does flat pricing work? <Plus aria-hidden="true" /></summary>
+          <p>Each plan has one price for the whole team. For example, if you pay monthly for Pro, it costs $49 a month whether you have 12 people or 30.</p>
+        </details>
+        <details>
+          <summary>Do I need a credit card to start? <Plus aria-hidden="true" /></summary>
+          <p>No. You can <a href={signUpUrl}>start free</a> with up to 10 members and 10 GB of storage. You only need a payment method when you upgrade.</p>
+        </details>
+        <details>
+          <summary>What if we outgrow our plan? <Plus aria-hidden="true" /></summary>
+          <p>Upgrade in Company Administration under Billing when you need more members. If you’re already on a paid plan, you pay only the difference for the rest of your billing period.</p>
+          <p>If you only need storage, you can add 1 TB for $49 a month without switching plans.</p>
+        </details>
+        <details>
+          <summary>How does yearly billing work? <Plus aria-hidden="true" /></summary>
+          <p>You pay once for the full year and get about two months free compared with paying monthly. Select Yearly above to see the monthly equivalent and the full amount you’ll pay.</p>
+        </details>
+        <details>
+          <summary>Can I cancel anytime? <Plus aria-hidden="true" /></summary>
+          <p>Yes. There’s no cancellation fee, and you keep your plan until the end of the billing period.</p>
+        </details>
+        <details>
+          <summary>Can I self-host Operately for free? <Plus aria-hidden="true" /></summary>
+          <p>Yes. The prices above are for Operately Cloud. You can <a href="/self-hosted/">self-host the open source edition</a> on your own servers for free with unlimited members.</p>
+          <p>See the <a href="/install/">installation guide</a> or <a href="/contact/?help-type=commercial-license">contact us about commercial support</a>.</p>
+        </details>
       </div>
-
-      {/* Self-hosted CTA */}
-      <div class="mx-auto mt-16 max-w-2xl">
-        <div
-          class="rounded-3xl bg-[#F5F5F0] p-8 text-center shadow-lg ring-1 ring-gray-200"
-        >
-          <h3 class="text-lg font-semibold text-gray-900">
-            Prefer to self-host?
-          </h3>
-          <p class="mt-2 text-sm text-gray-800">
-            Run Operately on your own infrastructure. Free and open source, with optional commercial support.
-          </p>
-          <div class="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a
-              href="/self-hosted"
-              class="inline-block rounded-md border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-900 hover:border-operately-blue hover:text-operately-blue transition-colors"
-            >
-              Learn about self-hosting
-            </a>
-            <a
-              href="/contact?help-type=commercial-license"
-              class="inline-block rounded-md bg-gray-900 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-gray-800 transition-colors"
-            >
-              Contact us
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* FAQ */}
-      <div class="mx-auto mt-24 max-w-4xl">
-        <h2 class="text-3xl font-bold text-center text-gray-900">
-          Frequently Asked Questions
-        </h2>
-        <div class="mt-12 space-y-0 divide-y divide-gray-200">
-          <div class="py-8">
-            <h3 class="text-lg font-semibold text-gray-900">
-              Is there really no per-seat pricing?
-            </h3>
-            <p class="mt-2 text-gray-600">
-              Correct. Each plan covers a fixed number of users for one flat price. Add team members freely within your tier without worrying about escalating costs.
-            </p>
-          </div>
-          <div class="py-8">
-            <h3 class="text-lg font-semibold text-gray-900">
-              What happens if I exceed my user limit?
-            </h3>
-            <p class="mt-2 text-gray-600">
-              You can upgrade to the next tier at any time. We prorate the cost so you only pay the difference for the remainder of your billing period.
-            </p>
-          </div>
-          <div class="py-8">
-            <h3 class="text-lg font-semibold text-gray-900">
-              Can I self-host Operately for free?
-            </h3>
-            <p class="mt-2 text-gray-600">
-              Yes. Operately is open source and free to self-host with unlimited users. Cloud pricing applies only to our hosted service. See the <a
-                href="/self-hosted"
-                class="text-operately-blue hover:underline"
-                >self-hosted overview</a
-              > or the <a
-                href="/install"
-                class="text-operately-blue hover:underline"
-                >installation guide</a
-              > to get started.
-            </p>
-          </div>
-          <div class="py-8">
-            <h3 class="text-lg font-semibold text-gray-900">
-              Do I need a credit card to start?
-            </h3>
-            <p class="mt-2 text-gray-600">
-              No credit card required for the Free plan. Start using Operately immediately and upgrade when you are ready.
-            </p>
-          </div>
-          <div class="py-8">
-            <h3 class="text-lg font-semibold text-gray-900">
-              What does annual billing save?
-            </h3>
-            <p class="mt-2 text-gray-600">
-              Annual billing gives you two months free compared to monthly billing. You pay for 10 months and get 12.
-            </p>
-          </div>
-          <div class="py-8">
-            <h3 class="text-lg font-semibold text-gray-900">
-              Can I cancel anytime?
-            </h3>
-            <p class="mt-2 text-gray-600">
-              Yes. Cancel anytime with no fees. Your subscription stays active until the end of your billing period.
-            </p>
-          </div>
-          <div class="py-8">
-            <h3 class="text-lg font-semibold text-gray-900">
-              What if I need more storage?
-            </h3>
-            <p class="mt-2 text-gray-600">
-              You can add storage in 1 TB blocks for $49/month each. Most teams never exceed the included storage.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+    </section>
   </main>
-
-  <script>
-    window.togglePricing = function (period) {
-      const proPrice = document.getElementById("pro-price");
-      const businessPrice = document.getElementById("business-price");
-      const unlimitedPrice = document.getElementById("unlimited-price");
-      const toggleContainer = document.getElementById("toggle-container");
-      const toggleSlider = document.getElementById("toggle-slider");
-
-      if (period === "monthly") {
-        proPrice.textContent = "$49";
-        businessPrice.textContent = "$149";
-        unlimitedPrice.textContent = "$249";
-        toggleContainer.classList.remove("bg-operately-blue");
-        toggleContainer.classList.add("bg-slate-200");
-        toggleSlider.classList.remove("translate-x-5");
-      } else {
-        proPrice.textContent = "$41";
-        businessPrice.textContent = "$125";
-        unlimitedPrice.textContent = "$199";
-        toggleContainer.classList.remove("bg-slate-200");
-        toggleContainer.classList.add("bg-operately-blue");
-        toggleSlider.classList.add("translate-x-5");
-      }
-    };
-
-    document.addEventListener("DOMContentLoaded", function () {
-      window.togglePricing("monthly");
-    });
-  </script>
 </BaseLayout>
+
+<style>
+  .pricing { padding-top: clamp(32px, 5vh, 56px); }
+  header { text-align: center; }
+  h1 { margin: 14px auto 0; font-size: clamp(44px, 5.6vw, 70px); font-weight: 650; letter-spacing: -.05em; line-height: 1.1; text-wrap: balance; }
+  .lead { margin: 12px auto 0; font-size: 20px; color: var(--muted); text-wrap: balance; }
+  fieldset {
+    --radius: 13px;
+    --inset: 4px;
+    position: relative;
+    display: flex;
+    width: fit-content;
+    margin: 30px auto 36px;
+    background: #161b2610;
+    border-radius: var(--radius);
+    padding: var(--inset);
+  }
+  label {
+    display: grid;
+    place-items: center;
+    width: 108px;
+    min-height: 44px;
+    cursor: pointer;
+    border-radius: calc(var(--radius) - var(--inset));
+    color: var(--muted);
+    font-weight: 580;
+  }
+  label:hover { color: var(--blue); }
+  label:has(:checked) { background: white; color: #161b26; box-shadow: 0 1px 4px #161b2626; }
+  label:has(:focus-visible), main :is(a, summary):focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .pricing fieldset .note { position: absolute; left: calc(100% + 12px); top: 2px; display: flex; align-items: center; gap: 8px; font-size: 24px; }
+  .pricing:not(:has([value="yearly"]:checked)) .yearly,
+  .pricing:has([value="yearly"]:checked) .monthly { display: none; }
+  @media (forced-colors: active) {
+    label:has(:checked) { outline: 2px solid Highlight; }
+  }
+
+  .comparison { container-type: inline-size; border: 1px solid #161b2626; border-radius: 18px; background: white; }
+  .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .plan { padding: 26px clamp(16px, 4cqw - 20px, 30px) 28px; }
+  .plan + .plan { border-left: 1px solid #161b2621; }
+  .name { display: flex; align-items: center; gap: 12px; }
+  .name h2 { font-size: 24px; font-weight: 630; letter-spacing: -.035em; }
+  .name span { color: var(--blue); font-size: 14px; font-weight: 580; }
+  .rate { display: flex; align-items: baseline; gap: 6px; color: var(--muted); margin-top: 16px; }
+  .rate strong { color: #161b26; font-weight: 620; font-size: clamp(42px, 4.4cqw, 52px); letter-spacing: -.063em; line-height: 1.12; }
+  .terms { font-size: 15px; color: var(--muted); margin-top: 4px; }
+  .plan .button { width: 100%; margin-top: 22px; border-color: #161b263d; min-height: 48px; font-size: 16px; padding-inline: 8px; }
+  .plan .primary { background: #161b26; color: white; }
+  ul { margin-top: 22px; display: grid; gap: 10px; }
+  li { display: flex; gap: 10px; align-items: center; }
+  li:first-child { font-weight: 580; }
+  li :global(svg) { flex: none; width: 18px; height: 18px; color: var(--muted); stroke-width: 1.7; }
+  .included { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 28px; background: var(--wash); border-radius: 0 0 17px 17px; }
+  .included strong { font-weight: 620; }
+  .included a { flex: none; }
+  .storage { text-align: center; font-size: 15px; margin-top: 18px; color: var(--muted); text-wrap: balance; }
+  .faq { display: grid; grid-template-columns: 34% 1fr; gap: 40px; padding-block: 96px; }
+  .faq .link { margin-top: 14px; }
+  details { border-bottom: 1px solid #161b2626; }
+  details:first-child { border-top: 1px solid #161b2626; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; cursor: pointer; padding: 22px 0; list-style: none; font-size: 20px; letter-spacing: -.026em; font-weight: 590; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, details p a { color: var(--blue); }
+  summary :global(svg) { flex: none; margin-right: 5px; color: var(--blue); stroke-width: 1.8; }
+  details[open] :global(svg) { transform: rotate(45deg); }
+  details[open] { padding-bottom: 24px; }
+  details[open] summary { padding-bottom: 10px; }
+  details p { color: var(--muted); font-size: 17px; line-height: 1.55; max-width: 64ch; text-wrap: pretty; }
+  details p + p { margin-top: 12px; }
+  details p a { text-decoration: underline; text-underline-offset: 3px; }
+  details p a:hover { color: #161b26; }
+
+  @container (width < 890px) {
+    .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plan { padding: 26px; }
+    .plan:nth-child(odd) { border-left: none; }
+    .plan:nth-child(n+3) { border-top: 1px solid #161b2621; }
+  }
+  @container (width < 560px) {
+    .plans { grid-template-columns: 100%; }
+    .plan {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      padding: 20px;
+    }
+    .plan + .plan { border-left: none; border-top: 1px solid #161b2621; }
+    .offer { display: contents; }
+    .name { gap: 6px; flex-wrap: wrap; }
+    .name h2 { font-size: 22px; }
+    .name span { font-size: 13px; }
+    .rate { margin: 0; gap: 4px; font-size: 15px; }
+    .rate strong { font-size: 28px; }
+    .terms { grid-column: 1 / -1; text-align: right; margin: 0; }
+    .plan .button { grid-column: 1 / -1; grid-row: 4; margin-top: 16px; }
+    ul { grid-column: 1 / -1; gap: 5px; margin-top: 12px; }
+    .included { flex-direction: column; align-items: start; gap: 12px; padding: 20px; }
+  }
+  @container (width < 305px) {
+    .name span { display: none; }
+    .plan { padding: 16px; }
+  }
+  @media (max-width: 959px) {
+    .pricing { padding-top: 40px; }
+    .faq { grid-template-columns: 100%; padding-block: 64px; gap: 24px; }
+    .faq .link { margin-top: 8px; }
+    fieldset { margin-bottom: 66px; }
+    .pricing fieldset .note { top: calc(100% + 10px); left: 50%; transform: translateX(-50%) rotate(-2deg); font-size: 22px; }
+    .note svg { position: absolute; left: 97%; bottom: 55%; width: 30px; transform: rotate(58deg); }
+  }
+  @media (max-width: 639px) {
+    .pricing { padding-top: 28px; }
+    h1 { font-size: clamp(36px, 10.7vw, 46px); }
+    h1 span { display: block; }
+    .lead { font-size: 18px; }
+    fieldset { margin-top: 22px; }
+    label { min-height: 48px; }
+    .storage { font-size: 16px; }
+    summary { font-size: 18px; }
+  }
+</style>
