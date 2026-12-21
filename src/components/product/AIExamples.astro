@@ -1,0 +1,66 @@
+---
+import CopyButton from "./CopyButton.astro";
+
+const groups = [
+  {
+    title: "Ask your assistant",
+    prompts: [
+      "Which goals are off track, who owns them, and what’s blocking progress?",
+      "What changed on my projects last week? Flag anything that needs my attention.",
+      "Which of my tasks are overdue or due this week? Group them by project.",
+    ],
+  },
+  {
+    title: "Give your agent a task",
+    prompts: [
+      "Draft a weekly check-in for each project I lead. Include progress and blockers.",
+      "Find goals that haven’t had an update in two weeks. Draft a reminder for each owner.",
+      "Turn my meeting notes into project tasks. Wait for my approval before creating them.",
+    ],
+  },
+];
+---
+
+<section class="wrap examples" aria-label="Example prompts for Operately" id="prompts">
+  {groups.map(({ title, prompts }, group) => (
+    <div>
+      <h2>{title}</h2>
+      <ul>
+        {prompts.map((prompt, index) => {
+          const id = `prompt-${group}-${index}`;
+          return (
+            <li>
+              <span id={id}>{prompt}</span>
+              <CopyButton target={id} label="Copy prompt" />
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ))}
+</section>
+
+<style>
+  .examples { scroll-margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 7%; padding-bottom: 76px; }
+  h2 { font-size: clamp(26px, 2.4vw, 32px); font-weight: 620; line-height: 1.2; letter-spacing: -.04em; margin-bottom: 16px; }
+  li {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px 0;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    text-wrap: pretty;
+  }
+  @media (max-width: 959px) {
+    .examples { grid-template-columns: 100%; gap: 32px; padding-bottom: 46px; }
+  }
+  @media (max-width: 639px) {
+    .examples { gap: 26px; padding-bottom: 34px; }
+    li { padding: 14px 0; font-size: 16px; gap: 8px; }
+    h2 { margin-bottom: 12px; }
+  }
+</style>

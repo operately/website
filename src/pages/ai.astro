@@ -1,282 +1,152 @@
 ---
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import GetStarted from "../components/product/GetStarted.astro";
+import CopyButton from "../components/product/CopyButton.astro";
+import AIExamples from "../components/product/AIExamples.astro";
+import "../styles/product.css";
 
-const pageTitle = "AI Project Management | Operately";
+const pageTitle = "AI Project Management with ChatGPT, Claude and MCP";
 const pageDescription =
-  "Operately works with AI agents like OpenClaw, Codex, and Claude Code. CLI, API, and published skills let agents control Operately the same way humans do.";
-
+  "Connect your AI assistant to Operately through MCP. Check goal progress, find project owners, and draft weekly check-ins from your team’s work.";
+const signUpUrl = import.meta.env.SIGN_UP_URL || import.meta.env.PUBLIC_SIGN_UP_URL || "https://app.operately.com/sign_up";
 const schema = {
   "@type": "WebPage",
   "@id": "https://operately.com/ai/#webpage",
   url: "https://operately.com/ai/",
   name: pageTitle,
   description: pageDescription,
-  isPartOf: {
-    "@id": "https://operately.com/#website",
-  },
-  about: {
-    "@id": "https://operately.com/#organization",
-  },
+  isPartOf: { "@id": "https://operately.com/#website" },
+  about: { "@id": "https://operately.com/#software", "@type": "SoftwareApplication", name: "Operately" },
 };
-
-const signUpUrl = import.meta.env.PUBLIC_SIGN_UP_URL;
 ---
 
-<BaseLayout
-  title={pageTitle}
-  description={pageDescription}
-  image="/images/social/card-summary-large.png"
-  twitterCardType="summary_large_image"
-  schema={schema}
->
-  <main class="bg-[#FAFAF8] py-8 sm:py-16">
-    <div class="mx-auto max-w-5xl px-6 lg:px-8">
-      {/* Hero */}
-      <div class="mx-auto max-w-3xl text-center">
-        <p class="text-sm font-semibold uppercase tracking-wide text-operately-blue">
-          AI + Operately
-        </p>
-        <h1 class="mt-3 text-balance text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">
-          Your AI agent can use Operately like you do
-        </h1>
-        <p class="mt-6 text-lg leading-8 text-gray-600">
-          Operately has a full <a href="/help/cli" class="text-operately-blue hover:underline">CLI</a>,
-          <a href="/help/api" class="text-operately-blue hover:underline">API</a>, and
-          <a href="https://github.com/operately/skills" class="text-operately-blue hover:underline">skills</a>
-          that let AI agents create goals, update projects, and post check-ins. If your agent
-          can run shell commands, it can operate Operately the same way a human would.
-        </p>
+<BaseLayout product title={pageTitle} description={pageDescription} schema={schema}
+  image="/images/social/card-summary-large.png" twitterCardType="summary_large_image">
+  <main>
+    <section class="wrap hero">
+      <p class="label">AI project management</p>
+      <h1>Manage goals and projects <span class="editorial">with your AI assistant.</span></h1>
+      <p class="lead">
+        Connect ChatGPT, Claude, or another AI agent to Operately through the Model Context Protocol (MCP).
+        Ask about your team’s work, create tasks, or post a weekly check-in.
+      </p>
+      <div class="actions">
+        <a class="button" href={signUpUrl}><span>Start free<span class="cloud"> on Cloud</span></span> <ArrowRight size={19} /></a>
+        <a class="link" href="#mcp">Connect your assistant <ArrowRight size={18} /></a>
       </div>
+    </section>
 
-      {/* Key differentiators */}
-      <div class="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-4">
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-operately-blue-tint-1 px-4 py-1.5 text-sm font-medium text-operately-dark-blue">
-          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-          Full API
-        </span>
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-operately-blue-tint-1 px-4 py-1.5 text-sm font-medium text-operately-dark-blue">
-          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-          CLI for agents
-        </span>
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-operately-blue-tint-1 px-4 py-1.5 text-sm font-medium text-operately-dark-blue">
-          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-          Published skills
-        </span>
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-operately-blue-tint-1 px-4 py-1.5 text-sm font-medium text-operately-dark-blue">
-          <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-          Open source
-        </span>
-      </div>
+    <AIExamples />
 
-      {/* The approach */}
-      <div class="mx-auto mt-16 max-w-4xl">
-        <h2 class="text-2xl font-semibold text-gray-900">How AI agents work with Operately</h2>
-        <div class="mt-6 space-y-4 text-gray-600 leading-7">
-          <p>
-            Operately exposes every operation through a CLI and API.
-            When an AI agent like OpenClaw, Codex, or Claude Code needs to interact with your
-            goals and projects, it authenticates with a token and runs the same commands a human
-            would in the terminal.
-          </p>
-          <p>
-            There is no special "AI mode." An agent that can run shell commands is already a full
-            Operately user. It can create goals, update project status, write check-ins, and query
-            progress. The structured data (typed targets, milestones, status fields) makes it easy
-            for agents to read and reason about your team's work.
-          </p>
-        </div>
-      </div>
-
-      {/* How it works — cards */}
-      <div class="mx-auto mt-16 max-w-4xl">
-        <h2 class="text-2xl font-semibold text-gray-900">The toolchain</h2>
-        <div class="mt-8 grid gap-6 sm:grid-cols-2">
-          <div class="rounded-2xl border border-gray-200 p-6">
-            <h3 class="font-semibold text-gray-900">
-              <a href="/help/cli" class="text-operately-blue hover:underline">CLI</a>
-            </h3>
-            <p class="mt-2 text-sm text-gray-600">
-              Install the Operately CLI (<code class="text-xs bg-gray-100 px-1 py-0.5 rounded">@operately/operately-cli</code>)
-              from npm. Authenticate with a token. Every operation is a command:
-              goals, projects, check-ins, people, spaces.
-            </p>
+    <section id="mcp" aria-labelledby="mcp-title">
+      <div class="wrap setup">
+        <div>
+          <p class="label">MCP connections</p>
+          <h2 id="mcp-title" class="heading">Connect your AI assistant to Operately.</h2>
+          <p class="server-label">Operately Cloud MCP server URL</p>
+          <div class="server">
+            <code id="server-url">https://app.operately.com/mcp</code>
+            <CopyButton target="server-url" label="Copy MCP server URL" />
           </div>
-          <div class="rounded-2xl border border-gray-200 p-6">
-            <h3 class="font-semibold text-gray-900">
-              <a href="https://github.com/operately/skills" class="text-operately-blue hover:underline">Agent skills</a>
-            </h3>
-            <p class="mt-2 text-sm text-gray-600">
-              Operately publishes agent skills that teach compatible tools how to work with
-              Operately workflows. Install with
-              <code class="text-xs bg-gray-100 px-1 py-0.5 rounded">npx skills add</code> and your
-              agent already knows the commands. Also available on
-              <a href="https://clawhub.ai/markoa/operately-cli" class="text-operately-blue hover:underline">ClawHub</a> for OpenClaw.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-gray-200 p-6">
-            <h3 class="font-semibold text-gray-900">
-              <a href="/help/api" class="text-operately-blue hover:underline">API</a>
-            </h3>
-            <p class="mt-2 text-sm text-gray-600">
-              The full external API is documented and stable. Everything the web interface can do,
-              the API can do. Agents can query goals, post check-ins, and update project status
-              programmatically.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-gray-200 p-6">
-            <h3 class="font-semibold text-gray-900">Structured data</h3>
-            <p class="mt-2 text-sm text-gray-600">
-              Goals have measurable targets. Projects have milestones and owners. Check-ins have
-              status fields. Everything is structured, not freeform text. Agents can read, reason
-              about, and update this data without parsing documents.
-            </p>
-          </div>
+          <p class="self-hosted">Self-hosting? Use your own Operately URL followed by <code>/mcp</code>.</p>
+        </div>
+        <ol>
+          <li class="detail">
+            <h3>Choose your assistant</h3>
+            <p>Follow the guide for <a href="/help/mcp-chatgpt/">ChatGPT</a> or <a href="/help/mcp-claude/">Claude</a>.
+              For Cursor, Codex CLI, Claude Code, or another client, open your avatar menu in Operately and choose
+              <a href="/help/mcp-connections/">MCP Connections</a> → Connect a client.</p>
+          </li>
+          <li class="detail">
+            <h3>Choose what it can do</h3>
+            <p>Sign in to Operately and select a company. Choose <strong>View only</strong> for questions or
+              <strong>View and edit</strong> to let your assistant make changes, including deletions.
+              Your existing permissions still apply.</p>
+          </li>
+          <li class="detail">
+            <h3>Try a prompt</h3>
+            <p>Open a chat, enable Operately, and paste <a href="#prompts">one of the prompts above</a>.
+              You can <a href="/help/mcp-revoke-connection/">review or revoke access</a> for each assistant at any time.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap developers" aria-labelledby="developers-title">
+      <div>
+        <p class="label">For developers</p>
+        <h2 id="developers-title" class="heading">Build your own workflow.</h2>
+      </div>
+      <div class="tools">
+        <div class="detail">
+          <h3>Operately CLI</h3>
+          <p>Give a coding agent access to projects from the terminal. Once you sign in, try
+            <code>operately projects list --include-space</code> to see which team each project belongs to.</p>
+          <a class="link" href="/help/cli/">Install the CLI <ArrowRight size={18} /></a>
+        </div>
+        <div class="detail">
+          <h3>Agent skills</h3>
+          <p>Give your agent instructions for common Operately workflows, from creating a goal to posting a check-in.
+            See the <a href="/help/use-with-openclaw/">OpenClaw guide</a> for a working example.</p>
+          <a class="link" href="https://github.com/operately/skills">Explore skills on GitHub <ArrowUpRight size={18} /></a>
+        </div>
+        <div class="detail">
+          <h3>Operately API</h3>
+          <p>Connect your own software to Operately. For example, a scheduled job can record a weekly KPI reading from your billing system.</p>
+          <a class="link" href="/help/api/">Read the API docs <ArrowRight size={18} /></a>
         </div>
       </div>
+    </section>
 
-      {/* Code example */}
-      <div class="mx-auto mt-16 max-w-4xl">
-        <h2 class="text-2xl font-semibold text-gray-900">What this looks like in practice</h2>
-        <div class="mt-6 rounded-xl bg-gray-900 p-6 font-mono text-sm text-gray-100 overflow-x-auto">
-          <pre class="whitespace-pre"><code><span class="text-gray-500"># Install the CLI</span>
-npm install -g @operately/operately-cli
-
-<span class="text-gray-500"># Authenticate</span>
-operately auth login --token $OPERATELY_TOKEN
-
-<span class="text-gray-500"># An agent creates a goal</span>
-operately goals create --name "Ship v2 by March" --target "100%" --space engineering
-
-<span class="text-gray-500"># An agent posts a weekly check-in</span>
-operately projects check_in --project website-redesign --status on_track \
-  --description "Completed homepage, starting landing pages next week"
-
-<span class="text-gray-500"># An agent reviews goal progress</span>
-operately goals list --space engineering</code></pre>
-        </div>
-        <p class="mt-4 text-sm text-gray-500">
-          Any agent that can run shell commands can operate Operately. No custom integrations,
-          no proprietary SDKs, no API wrappers to maintain.
-        </p>
-      </div>
-
-      {/* Compatible agents */}
-      <div class="mx-auto mt-16 max-w-4xl">
-        <h2 class="text-2xl font-semibold text-gray-900">Works with the agents you already use</h2>
-        <div class="mt-6 space-y-4 text-gray-600 leading-7">
-          <p>
-            Operately integrates with AI agents that can execute commands and interact with APIs:
-          </p>
-          <ul class="list-disc pl-6 space-y-2">
-            <li><strong>OpenClaw</strong> — Install the Operately skill and your OpenClaw agent manages goals and projects alongside everything else it does for your team.</li>
-            <li><strong>OpenAI Codex</strong> — Codex can use the CLI to update project progress after completing coding tasks.</li>
-            <li><strong>Claude Code</strong> — Same approach: install skills, authenticate, and Claude Code becomes a full Operately participant.</li>
-            <li><strong>Any tool with shell access</strong> — If it can run <code class="text-xs bg-gray-100 px-1 py-0.5 rounded">operately</code> commands, it works.</li>
-          </ul>
-        </div>
-      </div>
-
-      {/* Comparison */}
-      <div class="mx-auto mt-16 max-w-4xl">
-        <h2 class="text-2xl font-semibold text-gray-900">Agent-readiness compared</h2>
-        <div class="mt-8 overflow-hidden rounded-xl border border-gray-200">
-          <table class="w-full text-sm">
-            <thead>
-              <tr class="border-b border-gray-200 bg-gray-50">
-                <th class="px-6 py-3 text-left font-medium text-gray-500"></th>
-                <th class="px-6 py-3 text-center font-medium text-gray-900">Operately</th>
-                <th class="px-6 py-3 text-center font-medium text-gray-900">Notion</th>
-                <th class="px-6 py-3 text-center font-medium text-gray-900">Monday / Asana</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-200">
-              <tr>
-                <td class="px-6 py-4 font-medium text-gray-900">CLI</td>
-                <td class="px-6 py-4 text-center text-green-600">Yes</td>
-                <td class="px-6 py-4 text-center text-gray-400">No</td>
-                <td class="px-6 py-4 text-center text-gray-400">No</td>
-              </tr>
-              <tr>
-                <td class="px-6 py-4 font-medium text-gray-900">Official agent/MCP tooling</td>
-                <td class="px-6 py-4 text-center text-green-600">Yes (skills)</td>
-                <td class="px-6 py-4 text-center text-green-600">Yes (MCP server)</td>
-                <td class="px-6 py-4 text-center text-gray-400">No</td>
-              </tr>
-              <tr>
-                <td class="px-6 py-4 font-medium text-gray-900">API</td>
-                <td class="px-6 py-4 text-center text-green-600">Yes</td>
-                <td class="px-6 py-4 text-center text-green-600">Yes</td>
-                <td class="px-6 py-4 text-center text-green-600">Yes</td>
-              </tr>
-              <tr>
-                <td class="px-6 py-4 font-medium text-gray-900">Open source</td>
-                <td class="px-6 py-4 text-center text-green-600">Yes</td>
-                <td class="px-6 py-4 text-center text-gray-400">No</td>
-                <td class="px-6 py-4 text-center text-gray-400">No</td>
-              </tr>
-              <tr>
-                <td class="px-6 py-4 font-medium text-gray-900">Self-hostable</td>
-                <td class="px-6 py-4 text-center text-green-600">Yes</td>
-                <td class="px-6 py-4 text-center text-gray-400">No</td>
-                <td class="px-6 py-4 text-center text-gray-400">No</td>
-              </tr>
-              <tr>
-                <td class="px-6 py-4 font-medium text-gray-900">Built-in goals/OKRs</td>
-                <td class="px-6 py-4 text-center text-green-600">Yes</td>
-                <td class="px-6 py-4 text-center text-gray-400">No</td>
-                <td class="px-6 py-4 text-center">Paid add-on</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Philosophy */}
-      <div class="mx-auto mt-16 max-w-4xl">
-        <h2 class="text-2xl font-semibold text-gray-900">Why this approach works</h2>
-        <div class="mt-6 space-y-4 text-gray-600 leading-7">
-          <p>
-            Most tools add AI as a feature inside their interface: a copilot that summarizes, a
-            chatbot that answers questions about your data. That helps, but it is limited to what
-            the vendor decides to build.
-          </p>
-          <p>
-            Operately takes a different approach. The CLI and API treat agents the same way they
-            treat humans. An agent authenticated with a token has the same capabilities as someone
-            logged into the web interface. This means any new agent tool, any new AI framework,
-            any custom automation you build can immediately work with Operately without waiting
-            for us to build an integration.
-          </p>
-          <p>
-            Your coding agent finishes a milestone? It updates the project. Your operations agent
-            does a weekly review? It posts a check-in. The tool gets out of the way and lets agents
-            participate in your team's workflow naturally.
-          </p>
-        </div>
-      </div>
-
-      {/* CTA */}
-      <div class="mx-auto mt-16 max-w-3xl text-center">
-        <h2 class="text-2xl font-semibold text-gray-900">Try Operately with your agents</h2>
-        <p class="mt-4 text-gray-600">
-          Free to start. Full API access on every plan.
-          Open source, self-hostable, ready in minutes.
-        </p>
-        <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center">
-          <a
-            href={signUpUrl}
-            class="inline-flex items-center justify-center rounded-md bg-gray-900 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-gray-800"
-          >
-            Start free on Cloud
-          </a>
-          <a
-            href="/help/cli"
-            class="inline-flex items-center justify-center rounded-md border border-gray-300 px-5 py-3 text-sm font-semibold text-gray-900 hover:border-operately-blue hover:text-operately-blue"
-          >
-            Explore the CLI docs
-          </a>
-        </div>
-      </div>
-    </div>
+    <GetStarted>
+      <Fragment slot="title">Try Operately with your team.</Fragment>
+      Start free on Operately Cloud. Add a project, connect your assistant, and ask what’s due next.
+    </GetStarted>
   </main>
 </BaseLayout>
+
+<style>
+  .hero { text-align: center; padding-block: 60px 72px; }
+  h1 { margin-top: 16px; font-size: clamp(46px, 6.45vw, 70px); font-weight: 650; letter-spacing: -.05em; line-height: 1.1; text-wrap: balance; }
+  h1 span { display: block; margin-top: 6px; }
+  .lead { max-width: 720px; margin: 24px auto 0; font-size: 20px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+  .actions { display: flex; align-items: center; justify-content: center; gap: 26px; margin-top: 30px; flex-wrap: wrap; }
+  .actions .button { color: white; background: #161b26; }
+  .actions .link { min-height: 44px; }
+  #mcp { background: var(--wash); }
+  .setup { display: grid; grid-template-columns: 42% 49%; justify-content: space-between; align-items: center; padding-block: 80px; }
+  h2 { margin-top: 12px; }
+  .server-label { margin-top: 32px; font-weight: 580; }
+  .server { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 4px; padding-left: 14px; background: white; border: 1px solid #c8d6eb; border-radius: 8px; min-height: 50px; max-width: 415px; }
+  .server code { user-select: all; font-size: 15px; }
+  .self-hosted { color: var(--muted); font-size: 15px; margin-top: 12px; }
+  ol { counter-reset: step; display: grid; gap: 30px; }
+  li { position: relative; padding-left: 44px; counter-increment: step; }
+  li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; color: var(--blue); font: 600 26px/1 "Caveat Variable", cursive; }
+  .detail p a { color: #064ed2; text-decoration: underline; text-underline-offset: 3px; }
+  .detail p a:hover { color: #161b26; }
+  .developers { padding-block: 88px; }
+  .tools { display: grid; gap: 42px; grid-template-columns: repeat(3, 1fr); margin-top: 42px; }
+  .tools .detail { display: flex; align-items: start; flex-direction: column; }
+  .tools p { margin-bottom: 14px; }
+  .tools .link { margin-top: auto; }
+  .tools code { font-size: .88em; }
+  @media (max-width: 959px) {
+    .setup, .tools { grid-template-columns: 100%; gap: 36px; }
+    .setup, .developers { padding-block: 56px; }
+    .tools { margin-top: 30px; }
+  }
+  @media (max-width: 639px) {
+    .hero { padding-block: 40px 35px; }
+    h1 { font-size: clamp(35px, 9.9vw, 46px); }
+    .hero h1 .editorial { font-size: min(10vw, 48px); }
+    .cloud { display: none; }
+    .lead { font-size: 17px; }
+    .actions { margin-top: 22px; gap: 4px 16px; }
+    .actions .link { font-size: 15px; }
+    .server code { font-size: min(3.9vw, 15px); }
+    .server { padding-left: 10px; }
+    li { padding-left: 35px; }
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+const steps = [
+  ["Goal", "Keep 95% of customers", "daniel", "Daniel Brooks owns the goal", "#b6353f"],
+  ["Project", "Redesign onboarding", "anna", "Anna Lopez leads the project", "#0055ff"],
+  ["KPI", "Retention rate · 89%", "daniel", "Daniel reports monthly", "#057353"],
+];
+---
+
+<section id="features">
+  <h2>A weekly routine your team can own.</h2>
+  <p>Use goals and projects on their own or together. Here’s how one team connects the two to keep more customers.</p>
+  <ol role="list">
+    {steps.map(([label, title, portrait, owner, color], i) => (
+      <li>
+        {i > 0 && (
+          <svg aria-hidden="true" viewBox="0 0 90 32" fill="none" stroke="#0055ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 22Q32 4 82 18M72 6L84 19 68 26" />
+          </svg>
+        )}
+        <p class="label" style={{ color }}>{label}</p>
+        <h3>{title}</h3>
+        <p class="owner"><img src={`/images/product/${portrait}.png`} alt="" width="26" height="26" loading="lazy" />{owner}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  section { background: var(--wash); text-align: center; padding: 78px 22px 72px; }
+  h2 { font-size: clamp(35px, 4.5vw, 51px); font-weight: 640; letter-spacing: -.05em; line-height: 1.17; text-wrap: balance; }
+  section > p { margin: 16px auto 0; font-size: 20px; line-height: 30px; max-width: 665px; color: var(--muted); }
+  ol { margin: 42px auto 0; max-width: 1160px; display: flex; justify-content: space-between; }
+  li { position: relative; width: 27%; }
+  h3 { margin-top: 5px; font-size: clamp(20px, 2.27vw, 27px); font-weight: 600; line-height: 1.3; letter-spacing: -.037em; }
+  svg { position: absolute; top: 29%; left: -31%; width: 26%; }
+  .owner { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 9px; color: var(--muted); font-size: 15px; font-weight: 460; }
+  img { border-radius: 50%; }
+  @media (max-width: 959px) {
+    section { padding-block: 48px; }
+    section > p { font-size: 17px; line-height: 25px; max-width: 500px; }
+    ol { flex-direction: column; gap: 22px; margin-top: 32px; max-width: 320px; }
+    li { width: 100%; text-align: left; padding-left: 36px; }
+    h3 { font-size: min(6.1vw, 24px); }
+    svg { top: -8px; left: -16px; width: 56px; transform: rotate(82deg); }
+    .owner { justify-content: start; }
+  }
+</style>

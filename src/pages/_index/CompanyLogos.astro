@@ -1,56 +1,43 @@
 ---
 const companies = [
-  { name: "Instawork", logo: "instawork", width: 128 },
-  { name: "Moonshot AI", logo: "moonshot-ai", width: 140 },
-  { name: "CoreWeave", logo: "coreweave", width: 140 },
-  { name: "Sential", logo: "sential", width: 38, wordmark: "SENTIAL" },
-  { name: "PwC", logo: "pwc", width: 60 },
-  { name: "Meituan", logo: "meituan", width: 128, extension: "png" },
-  { name: "Semaphore", logo: "semaphore", width: 140 },
+  { name: "Instawork", logo: "instawork", width: 122 },
+  { name: "CoreWeave", logo: "coreweave", width: 128 },
+  { name: "PwC", logo: "pwc", width: 52 },
+  { name: "Semaphore", logo: "semaphore", width: 145 },
   { name: "Elephantis", logo: "elephantis", width: 28, wordmark: "Elephantis" },
+  { name: "Moonshot AI", logo: "moonshot-ai", width: 137 },
+  { name: "Sential", logo: "sential", width: 34, wordmark: "SENTIAL" },
+  { name: "Meituan", logo: "meituan", width: 110, extension: "png" },
 ];
 ---
 
-<section aria-labelledby="company-logos-heading" class="px-6 py-16 lg:px-8">
-  <div class="mx-auto max-w-7xl text-center">
-    <h2
-      id="company-logos-heading"
-      class="text-sm font-medium text-balance text-gray-400"
-    >
-      Awesome teams using Operately
-    </h2>
-    <div
-      class="mt-8 overflow-x-auto rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gray-500"
-      tabindex="0"
-      role="region"
-      aria-label="Company logos; scroll horizontally to see all companies"
-    >
-      <ul
-        role="list"
-        class="flex min-w-max items-center justify-between gap-6 py-2"
-      >
-        {
-          companies.map(
-            ({ name, logo, width, wordmark, extension = "svg" }) => (
-              <li class="flex h-12 shrink-0 items-center justify-center gap-1.5 text-lg font-semibold text-gray-700 sm:text-xl">
-                <img
-                  src={`/images/companies/${logo}.${extension}`}
-                  alt={wordmark ? "" : name}
-                  width={width}
-                  height={48}
-                  loading="lazy"
-                  decoding="async"
-                  class:list={[
-                    "max-h-12 max-w-full object-contain opacity-80",
-                    logo === "moonshot-ai" ? "brightness-0" : "grayscale",
-                  ]}
-                />
-                {wordmark && <span>{wordmark}</span>}
-              </li>
-            ),
-          )
-        }
-      </ul>
-    </div>
-  </div>
+<section aria-labelledby="company-logos-heading">
+  <h2 id="company-logos-heading">Teams using Operately</h2>
+  <ul role="list">
+    {companies.map(({ name, logo, width, wordmark, extension = "svg" }) => (
+      <li>
+        <img src={`/images/companies/${logo}.${extension}`} alt={wordmark ? "" : name} width={width}
+          loading="lazy" decoding="async" class:list={{ "brightness-0": logo === "moonshot-ai" }} />
+        {wordmark}
+      </li>
+    ))}
+  </ul>
 </section>
+
+<style>
+  section { width: min(1200px, 100% - 44px); margin: auto; padding: 68px 0 74px; text-align: center; }
+  h2 { color: #596170; font-weight: 520; font-size: 15px; }
+  ul { display: flex; justify-content: space-between; gap: 24px; margin-top: 28px; }
+  li { display: flex; height: 40px; align-items: center; justify-content: center; gap: 6px; font-size: 19px; font-weight: 650; opacity: .75; }
+  img { max-height: 40px; object-fit: contain; filter: grayscale(1); }
+  img.brightness-0 { filter: brightness(0); }
+  @media (max-width: 1180px) {
+    ul { display: grid; grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 719px) {
+    section { padding: 40px 0; max-width: 420px; }
+    ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 21px; }
+    li { font-size: 17px; }
+    img { max-height: 34px; }
+  }
+</style>

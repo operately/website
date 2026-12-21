@@ -1,28 +1,137 @@
 ---
+import { ArrowDown } from "lucide-react";
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-import Header from "./_features/Header.astro";
-import Goals from "./_features/Goals.astro";
-import Projects from "./_features/Projects.astro";
-import Security from "./_features/Security.astro";
-import CTA from "./_features/CTA.astro";
-
-const pageTitle = "Features";
-const pageDescription =
-  "Operately combines the best of project management, goal setting, and process management tools to help you run your company like a high performance machine.";
+import Screenshot from "../components/product/Screenshot.astro";
+import Testimonial from "../components/product/Testimonial.astro";
+import GetStarted from "../components/product/GetStarted.astro";
+import { chapters } from "./_features/chapters";
+import "../styles/product.css";
 ---
 
 <BaseLayout
-  title={pageTitle}
-  description={pageDescription}
-  image={"/images/social/card-summary-large.png"}
+  product
+  title="Features"
+  description="Explore Operately’s Work Map, goals and OKRs, projects, KPIs, and check-ins. See how teams manage work, share documents, and review progress."
+  image="/images/social/card-summary-large.png"
   twitterCardType="summary_large_image"
 >
-  <main class="bg-[#FAFAF8]">
-    <Header />
-    <Goals />
-    <Projects />
-    <Security />
-    <CTA />
+  <main>
+    <div class="wrap guide">
+      <div class="intro">
+        <div>
+          <p class="label">Features</p>
+          <h1>Explore Operately</h1>
+        </div>
+        <p>Start with OKRs, projects, or both.<br /> Follow progress with check-ins and KPIs.</p>
+      </div>
+      <nav aria-label="Feature sections">
+        {chapters.map(({ id, label }) => (
+          <a href={`#${id}`}>{label} <ArrowDown size={15} aria-hidden="true" /></a>
+        ))}
+      </nav>
+    </div>
+
+    {chapters.map((chapter, index) => (
+      <>
+        <section id={chapter.id} class="wrap chapter" aria-labelledby={`title-${chapter.id}`}>
+          <header>
+            <p class="label">{String(index + 1).padStart(2, "0")} / {chapter.label}</p>
+            <h2 class="heading" id={`title-${chapter.id}`}>{chapter.title}</h2>
+            {"note" in chapter && (
+              <span class="note" aria-hidden="true">
+                {chapter.note}
+                <svg width="60" viewBox="0 0 60 58" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 8 Q41 1 47 52 M35 41 L47 53 55 37" />
+                </svg>
+              </span>
+            )}
+          </header>
+
+          <div class="content">
+            <Screenshot {...chapter.image} priority={index === 0} />
+            {chapter.points.map((point) => (
+              <>
+                {"image" in point && <Screenshot {...point.image} />}
+                <div class="detail">
+                  <h3>{point.name}</h3>
+                  <p>{point.description}</p>
+                </div>
+              </>
+            ))}
+          </div>
+        </section>
+        {chapter.id === "projects" && <Testimonial author="Ishmeet">“Operately has made it a lot easier to keep my work organized without becoming the overbuilt mess that most project management tools in this space eventually turn into.”</Testimonial>}
+      </>
+    ))}
+    <Testimonial author="Alex">“I hate the bureaucracy of managing goals, projects, and check-ins manually - but I love the clarity it brings. Operately's MCP solved that for me. Our AI agents handle the structure autonomously, and Operately keeps everything clear across the team with zero overhead.”</Testimonial>
+    <GetStarted>
+      <Fragment slot="title">Try it with your team.</Fragment>
+      Start free on Operately Cloud or run the open source edition on your own infrastructure.
+    </GetStarted>
   </main>
 </BaseLayout>
+
+<style>
+  .guide { padding: 76px 0 56px; }
+  .intro { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+  h1 { font-size: clamp(39px, 5.7vw, 70px); font-weight: 650; line-height: 1.1; letter-spacing: -.052em; margin-top: 10px; }
+  .intro > p { font-size: 20px; line-height: 31px; color: var(--muted); max-width: 445px; width: 40%; }
+  nav { display: flex; justify-content: space-between; margin-top: 36px; border-block: 1px solid var(--line); }
+  nav a { display: flex; align-items: center; gap: 5px; min-height: 58px; font-size: 16px; letter-spacing: -.02em; font-weight: 550; }
+  nav a:first-child, nav a:hover { color: var(--blue); }
+  .chapter { padding-block: 84px; }
+  .chapter + .chapter { border-top: 1px solid var(--line); }
+  #work-map { padding-block: 12px 76px; }
+  header { position: relative; margin-bottom: 36px; }
+  h2 { margin-top: 11px; }
+  .note { position: absolute; top: 19px; right: 80px; }
+  .note svg { position: absolute; left: 100%; top: 13px; }
+  .content { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 44px; }
+  .content > :global(.capture:first-of-type) { grid-column: 1 / -1; }
+  @media (min-width: 960px) {
+    #goals .content, #access .content, #reviews .content {
+      grid-template-columns: 31% 65%;
+      grid-template-rows: 1fr auto 1fr;
+      justify-content: space-between;
+      gap: 30px 0;
+    }
+    #goals .content > :global(.capture:first-of-type), #access .content > :global(.capture:first-of-type) {
+      grid-area: 1 / 2 / 4 / 3;
+      align-self: center;
+    }
+    #goals .detail:first-of-type, #access .detail:first-of-type { align-self: end; }
+    #reviews .content { grid-template-columns: 63% 31%; grid-template-rows: repeat(4, auto); gap: 23px 0; }
+    #reviews .content > :global(.capture:first-of-type) { grid-column: 2; }
+    #reviews .content > :global(.capture:last-of-type) { grid-area: 1 / 1 / 5 / 2; align-self: center; }
+    #docs .content { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 52px; }
+    #docs .content > :global(.capture:first-of-type) { grid-column: 1; }
+    #docs .content > :global(.capture:last-of-type) { grid-area: 1 / 2; }
+  }
+  @media (max-width: 1119px) {
+    .note { display: none; }
+    nav { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: 8px; }
+    nav a { min-height: 42px; }
+  }
+  @media (max-width: 959px) {
+    .guide { padding: 40px 0 32px; }
+    .intro { align-items: start; flex-direction: column; }
+    .intro > p { width: 100%; font-size: 18px; line-height: 27px; }
+    nav { margin-top: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+    nav a { font-size: 15px; min-height: 40px; }
+    .chapter { padding-block: 54px; }
+    #work-map { padding-block: 16px 54px; }
+    header { margin-bottom: 26px; }
+    .content { grid-template-columns: 100%; gap: 26px; }
+  }
+  @media (min-width: 640px) and (max-width: 959px) {
+    #reviews .content { grid-template-columns: 48% 1fr; align-items: center; }
+    #reviews .content > :global(.capture:first-of-type) { grid-area: 1 / 1 / 3 / 2; }
+    #reviews .content > :global(.capture:last-of-type), #reviews .detail:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 389px) {
+    h1 { font-size: 10vw; }
+    nav { grid-template-columns: 1.2fr 1fr; column-gap: 8px; }
+    nav a { font-size: 14px; gap: 3px; }
+    .intro br { display: none; }
+  }
+</style>

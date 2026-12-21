@@ -1,0 +1,113 @@
+---
+import { ArrowRight } from "lucide-react";
+import Screenshot from "../../components/product/Screenshot.astro";
+
+const tour = [
+  {
+    id: "goals",
+    label: "Goals & OKRs",
+    color: "#b6353f",
+    title: "Agree on what needs to change.",
+    body: "Give each goal an owner, a deadline, and measurable targets. At every check-in, see which key results are on track and which need attention.",
+    example: "Daniel’s goal is 95% retention by the end of the quarter. He can see which projects support it and where progress is at risk.",
+    link: "Explore goals",
+    note: "Linked to the KPI",
+    src: "target",
+    mobile: "mobile-goal",
+    alt: "A retention goal with measurable targets, checklist, and two linked projects",
+    crop: [682, 566, 1041, 0, 264],
+    mobileCrop: [344, 523, 344, 0, 319]
+  },
+  {
+    id: "projects",
+    label: "Projects",
+    color: "#0055ff",
+    title: "Turn a priority into a plan.",
+    body: "Run a project on its own or link it to a goal. Set milestones, assign tasks, and follow the work on a list, board, or calendar.",
+    example: "Anna owns the onboarding project. The kickoff guide is ready. Now her team needs to test it with two clients.",
+    link: "Explore projects",
+    note: "The next milestone",
+    src: "project",
+    mobile: "mobile-project",
+    alt: "The onboarding redesign with milestones, tasks, and due dates",
+    crop: [682, 565, 1041, 0, 40],
+    mobileCrop: [344, 571, 344, 0, 37]
+  },
+  {
+    id: "kpis",
+    label: "KPIs",
+    color: "#057353",
+    title: "Know where the business stands.",
+    body: "Give each number an owner and a weekly or monthly schedule. See the latest reading, follow the trend, and add a note when something changes.",
+    example: "Daniel tracks renewals every month. Retention is up from 87% to 89%, and he can see when the team started testing a new kickoff.",
+    link: "Explore KPIs",
+    src: "kpi",
+    mobile: "mobile-kpi",
+    alt: "Client retention rising from 87% to 89% over time",
+    crop: [682, 620, 1045, 0, 100],
+    mobileCrop: [344, 582, 344, 0, 76]
+  },
+  {
+    id: "reviews",
+    label: "Check-ins & reviews",
+    color: "#7141a2",
+    title: "Get updates without chasing them.",
+    body: "Project owners share regular check-ins. Reviewers can acknowledge an update, ask a question, or offer help right where the work is happening.",
+    example: "Anna’s check-in tells the team what changed for both clients. Oliver can review it before their next meeting.",
+    link: "Explore check-ins",
+    src: "check",
+    mobile: "mobile-check",
+    alt: "Anna’s weekly project check-in and the reviewer’s acknowledgment button",
+    crop: [682, 476, 1117, 218, 131],
+    mobileCrop: [344, 443, 344, 0, 68]
+  }
+] as const;
+---
+
+<div class="wrap">
+  {tour.map(({ id, label, color, title, body, example, link, ...image }) => (
+    <section>
+      <div class="copy">
+        <p class="label" style={{ color }}>{label}</p>
+        <h2 class="heading">{title}</h2>
+        <p class="body">{body}</p>
+        <p class="example">{example}</p>
+        <a class="link" href={`/features/#${id}`}>{link} <ArrowRight size={19} /></a>
+      </div>
+      <Screenshot {...image}>
+        {"note" in image && (
+          <span class:list={["note", id]} aria-hidden="true">
+            <svg viewBox="0 0 92 39" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M85 7C57 6 40 32 5 22M17 13L3 22 13 34" />
+            </svg>
+            {image.note}
+          </span>
+        )}
+      </Screenshot>
+    </section>
+  ))}
+</div>
+
+<style>
+  section { display: grid; grid-template-columns: 35.7% 58%; justify-content: space-between; align-items: center; padding-block: 82px; }
+  section + section { border-top: 1px solid var(--line); }
+  .copy { display: grid; justify-items: start; gap: 20px; }
+  .body { font-size: 19px; line-height: 29px; color: var(--muted); }
+  .example { border-left: 3px solid #94b5ff; padding-left: 18px; font-size: 17px; line-height: 26px; font-weight: 450; }
+  span.note { position: absolute; font-size: 3.8cqw; }
+  .note svg { position: absolute; width: 13.5cqw; right: calc(100% + 1.5cqw); top: .3cqw; }
+  .goals { left: 65%; top: 26%; }
+  .projects { left: 45%; top: 71%; }
+  @media (min-width: 960px) {
+    section:nth-child(even) { grid-template-columns: 58% 35.7%; }
+    section:nth-child(even) .copy { order: 1; }
+  }
+  @media (max-width: 959px) {
+    section { grid-template-columns: 100%; padding-block: 48px; gap: 27px; }
+    .copy { gap: 15px; }
+    .body { font-size: 17px; line-height: 26px; }
+  }
+  @media (max-width: 639px) {
+    .example, .note { display: none; }
+  }
+</style>

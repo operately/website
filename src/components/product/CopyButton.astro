@@ -1,0 +1,71 @@
+---
+import { Check, Copy } from "lucide-react";
+
+interface Props {
+  target: string;
+  label: string;
+}
+
+const { target, label } = Astro.props;
+---
+
+<button type="button" hidden data-copy={target} aria-label={label} aria-describedby={target} title={label}>
+  <Copy size={18} aria-hidden="true" />
+  <span class="success"><Check size={20} aria-hidden="true" /></span>
+  <span role="status" class="feedback"></span>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("button[data-copy]").forEach((button) => {
+    const source = document.getElementById(button.dataset.copy!);
+    if (!source || !navigator.clipboard?.writeText) return;
+
+    const feedback = button.querySelector<HTMLElement>('[role="status"]')!;
+    let timer: number;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      window.clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(source.textContent!.trim());
+        button.classList.add("copied");
+        feedback.textContent = "Copied";
+      } catch {
+        button.classList.remove("copied");
+        window.getSelection()?.selectAllChildren(source);
+        feedback.textContent = "Select Copy on your device";
+      }
+      timer = window.setTimeout(() => {
+        button.classList.remove("copied");
+        feedback.textContent = "";
+      }, 2200);
+    });
+  });
+</script>
+
+<style>
+  button {
+    position: relative;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    color: var(--blue);
+    cursor: pointer;
+  }
+  button:not([hidden]) { display: grid; place-items: center; }
+  button:hover, button:focus-visible { background: var(--wash); }
+  .success, .copied > :global(svg) { display: none; }
+  .copied .success { display: block; color: #145d46; }
+  .feedback:not(:empty) {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #161b26;
+    color: white;
+    font-size: 14px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+</style>
