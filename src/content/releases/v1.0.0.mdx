@@ -7,7 +7,6 @@ published: true
 youtubeId: ""
 ---
 
-import { Image } from "astro:assets";
 import BigImage from "../../components/BigImage.astro";
 import workMap from "./assets/v100/work-map.png";
 import newGoalPage from "./assets/v100/new-goal-page.png";
@@ -78,13 +77,7 @@ Whether you're setting up quarterly goals or sketching out a year-long
 roadmap, Quick Add keeps you in the zone. Create goals and projects on the spot,
 then organize them exactly where they belong in your work structure.
 
-<div class="drop-shadow-xl rounded-xl overflow-hidden lg:-mx-32">
-  <Image
-    src={quickAdd}
-    alt="Quick Add"
-    class="rounded-lg border border-gray-300 w-1/1"
-  />
-</div>
+<BigImage src={quickAdd} alt="Quick Add" class="w-full" />
 
 ## Redesigned Goal Page
 
@@ -201,7 +194,7 @@ Your contributions help make Operately better for everyone. Thank you!
 &mdash; The Operately Team
 
 [install]: https://operately.com/install
-[upgrade]: https://github.com/operately/operately/blob/main/docs/installation/upgrade-from-v0.4.0-to-v1.0.0.md
+[upgrade]: /help/self-hosted-update/
 [signup]: https://app.operately.com/sign_up
 [discord]: https://discord.operately.com
 [github]: https://github.com/operately/operately

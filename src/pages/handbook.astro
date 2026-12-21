@@ -1,4 +1,17 @@
 ---
+import "../styles/global.css";
+
+const title = "The Operately Employee Handbook";
+const chapters = [
+  ["getting-started", "Getting Started"],
+  ["about-operately", "About Operately"],
+  ["our-values", "Our Values"],
+  ["cadence", "Cadence"],
+  ["tools", "Tools"],
+  ["career", "Career"],
+  ["performance-reviews", "Performance Reviews"],
+  ["engineering", "Engineering"],
+];
 const socialImageUrl = new URL(
   "/images/social/card-summary-large.png",
   Astro.site,
@@ -15,114 +28,48 @@ const socialImageUrl = new URL(
     <style>
       @view-transition { navigation: auto; /* enabled! */ }
     </style>
-    <title>The Operately Employee Playbook</title>
+    <title>{title}</title>
     <meta name="description" content="How we work at Operately." />
     <meta name="twitter:description" content="How we work at Operately" />
-    <meta property="og:title" content="The Operately Employee Handbook" />
+    <meta property="og:title" content={title} />
     <meta property="og:site_name" content="Operately" />
     <meta property="og:image" content={socialImageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@operately" />
-    <meta name="twitter:title" content="The Operately Employee Handbook" />
+    <meta name="twitter:title" content={title} />
     <meta name="twitter:image" content={socialImageUrl} />
   </head>
-  <body class="dark:bg-zinc-800">
-    <div class="flex min-h-full flex-col">
-      <div
-        class="mx-auto flex w-full max-w-7xl items-start gap-x-8 px-4 py-10 sm:px-6 lg:px-8 mt-10"
-      >
-        <aside class="sticky top-8 w-80 shrink-0 hidden sm:block">
-          <header class="mt-6">
-            <p class="text-right font-sans">
-              <em
-                ><a
-                  href="/"
-                  class="text-operately-blue hover:text-operately-dark-blue dark:text-white dark:hover:text-zinc-400 underline"
-                  >← Operately.com</a
-                ></em>
-            </p>
-          </header>
-        </aside>
+  <body class="dark:bg-zinc-800 dark:text-zinc-100">
+    <main class="mx-auto w-full max-w-3xl px-5 py-8 sm:px-8 sm:py-16 font-serif">
+      <a href="/" class="inline-flex min-h-11 items-center text-operately-blue underline underline-offset-4 dark:text-white">
+        ← Operately.com
+      </a>
+      <h1 class="mt-6 text-4xl sm:text-5xl font-bold leading-tight text-balance">{title}</h1>
+      <p class="mt-5 text-xl sm:text-2xl text-gray-700 dark:text-zinc-300">
+        Everything you need to know about working at Operately.
+      </p>
+      <a href={`/handbook/${chapters[0][0]}/`}
+        class="mt-7 inline-flex min-h-11 items-center rounded-full bg-operately-blue px-5 font-semibold text-white hover:bg-gray-800">
+        Start reading →
+      </a>
 
-        <main class="flex-1 mt-4 font-serif">
-          <h1 class="text-4xl font-bold mb-6 dark:text-white">
-            The Operately Employee Handbook
-          </h1>
-          <p class="text-2xl mb-12 dark:text-zinc-300">
-            Everything you need to know about working at Operately.
-          </p>
-          <a
-            href="/handbook/getting-started/"
-            class="bg-operately-blue hover:bg-gray-800 text-white font-semibold py-2.5 px-4 rounded-full"
-            >Start Reading →</a
-          >
+      <nav aria-label="Handbook chapters" class="mt-10">
+        <ol class="divide-y divide-gray-300 border-y border-gray-300 dark:divide-zinc-600 dark:border-zinc-600">
+          {chapters.map(([slug, name], i) => (
+            <li>
+              <a href={`/handbook/${slug}/`}
+                class="grid grid-cols-[5.25rem_1fr] items-baseline gap-x-3 sm:gap-x-6 py-4 text-lg sm:text-2xl hover:underline underline-offset-4">
+                <span class="text-xs sm:text-sm uppercase tracking-wide text-gray-600 dark:text-zinc-300">Chapter {i + 1}</span>
+                <span>{name}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
 
-          <hr class="mt-12" />
-
-          <div class="mt-4">
-            <p class="text-sm uppercase dark:text-zinc-300">Chapter 1</p>
-            <h3 class="text-2xl">
-              <a href="/handbook/getting-started/" class="underline dark:text-zinc-100">Getting Started</a>
-            </h3>
-          </div>
-
-          <div class="mt-8">
-            <p class="text-sm uppercase dark:text-zinc-300">Chapter 2</p>
-            <h3 class="text-2xl">
-              <a href="/handbook/about-operately/" class="underline dark:text-zinc-100">About Operately</a>
-            </h3>
-          </div>
-
-          <div class="mt-8">
-            <p class="text-sm uppercase dark:text-zinc-300">Chapter 3</p>
-            <h3 class="text-2xl">
-              <a href="/handbook/our-values/" class="underline dark:text-zinc-100">Our Values</a>
-            </h3>
-          </div>
-
-          <div class="mt-8">
-            <p class="text-sm uppercase dark:text-zinc-300">Chapter 4</p>
-            <h3 class="text-2xl">
-              <a href="/handbook/cadence/" class="underline dark:text-zinc-100">Cadence</a>
-            </h3>
-          </div>
-
-          <div class="mt-8">
-            <p class="text-sm uppercase dark:text-zinc-300">Chapter 5</p>
-            <h3 class="text-2xl">
-              <a href="/handbook/tools/" class="underline dark:text-zinc-100">Tools</a>
-            </h3>
-          </div>
-
-          <div class="mt-8">
-            <p class="text-sm uppercase dark:text-zinc-300">Chapter 6</p>
-            <h3 class="text-2xl">
-              <a href="/handbook/career/" class="underline dark:text-zinc-100">Career</a>
-            </h3>
-          </div>
-
-          <div class="mt-8">
-            <p class="text-sm uppercase dark:text-zinc-300">Chapter 7</p>
-            <h3 class="text-2xl">
-              <a href="/handbook/performance-reviews/" class="underline dark:text-zinc-100">Performance Reviews</a>
-            </h3>
-          </div>
-
-          <div class="mt-8">
-            <p class="text-sm uppercase dark:text-zinc-300">Chapter 8</p>
-            <h3 class="text-2xl">
-              <a href="/handbook/engineering/" class="underline dark:text-zinc-100">Engineering</a>
-            </h3>
-          </div>
-
-          <footer class="dark:text-zinc-300">
-            <hr class="mt-12 mb-12" />
-            <p class="italic text-sm">
-              Copyright © 2024 Operately DOO. All rights reserved.
-            </p>
-          </footer>
-        </main>
-      </div>
-    </div>
+      <footer class="mt-10 text-sm italic dark:text-zinc-300">
+        Copyright © {new Date().getFullYear()} Operately DOO. All rights reserved.
+      </footer>
+    </main>
   </body>
 </html>
