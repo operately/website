@@ -48,31 +48,31 @@ import Posthog from "../components/posthog.astro";
     <meta name="twitter:image" content={socialImageUrl} />
     <Posthog />
   </head>
-  <body class="dark:bg-zinc-800">
+  <body class="dark:bg-zinc-800!">
     <div class="flex min-h-full flex-col font-serif">
       <div
-        class="mx-auto flex w-full max-w-7xl items-start gap-x-8 px-4 py-10 sm:px-6 lg:px-8 mt-10"
+        class="mx-auto flex w-full max-w-7xl items-start justify-center gap-x-8 px-5 py-8 sm:px-6 lg:px-8 lg:py-20"
       >
-        <aside class="sticky top-8 w-80 shrink-0 hidden sm:block">
-          <header class="">
+        <aside class="sticky top-8 w-80 shrink-0 hidden lg:block">
+          <header>
             <p>
               <a
                 href="/handbook/"
-                class="text-operately-blue hover:text-operately-dark-blue dark:text-white dark:hover:text-zinc-400 underline"
+                class="text-blue-700 hover:text-blue-900 dark:text-white dark:hover:text-zinc-400 underline"
                 >The Operately Employee Handbook</a
               >
             </p>
-            <h1 class="text-3xl font-bold mb-2 mt-4 dark:text-white">
+            <p class="text-3xl font-bold mb-2 mt-4 dark:text-white">
               {frontmatter.title}
-            </h1>
+            </p>
 
             {
               frontmatter.nextChapter ? (
                 <p class="text-base text-gray-600 dark:text-slate-400">
                   Next:{" "}
                   <a
-                    href={`/handbook/${frontmatter.nextChapter}`}
-                    class="text-operately-blue hover:text-operately-dark-blue dark:text-white dark:hover:text-zinc-400 underline"
+                    href={`/handbook/${frontmatter.nextChapter}/`}
+                    class="text-blue-700 hover:text-blue-900 dark:text-white dark:hover:text-zinc-400 underline"
                   >
                     {frontmatter.nextChapterTitle}
                   </a>
@@ -83,13 +83,21 @@ import Posthog from "../components/posthog.astro";
         </aside>
 
         <main
-          class="flex-1 mt-10 prose md:prose-lg lg:prose-xl prose-a:text-operately-blue hover:prose-a:text-operately-dark-blue dark:prose-invert dark:prose-a:text-white dark:hover:prose-a:text-zinc-400"
+          class="min-w-0 flex-1 lg:mt-10 prose md:prose-lg lg:prose-xl prose-a:text-blue-700 hover:prose-a:text-blue-900 dark:prose-invert dark:prose-a:text-white dark:hover:prose-a:text-zinc-400"
         >
-          <!-- Main area -->
+          <a href="/handbook/" class="inline-flex min-h-11 items-center mb-5 text-base lg:hidden">← Employee Handbook</a>
           <slot />
 
           <footer>
             <hr />
+            <nav aria-label="Handbook chapters" class="flex flex-wrap justify-between gap-x-6 text-base lg:hidden">
+              <a class="inline-flex min-h-11 items-center" href="/handbook/">All chapters</a>
+              {frontmatter.nextChapter && (
+                <a class="inline-flex min-h-11 items-center" rel="next" href={`/handbook/${frontmatter.nextChapter}/`}>
+                  {frontmatter.nextChapterTitle} →
+                </a>
+              )}
+            </nav>
             <p class="italic text-sm">
               Copyright © {new Date().getFullYear()} Operately DOO. All rights reserved.
             </p>
