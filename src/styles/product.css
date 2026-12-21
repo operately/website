@@ -1,0 +1,84 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/newsreader/wght-italic.css";
+@import "@fontsource-variable/caveat";
+
+.product-site {
+  font-family: "Inter Variable", system-ui, sans-serif;
+  color: #161b26;
+  --blue: #0055ff;
+  --muted: #424b59;
+  --line: #dbdedf;
+  --wash: #edf3ff;
+}
+.product-site main { letter-spacing: -.012em; }
+.product-site .wrap { width: min(1180px, 100% - 64px); margin-inline: auto; }
+.product-site .heading {
+  font-size: clamp(33px, 4vw, 45px);
+  line-height: 1.14;
+  letter-spacing: -.044em;
+  font-weight: 630;
+  text-wrap: balance;
+}
+.product-site .label {
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 670;
+  text-transform: uppercase;
+  letter-spacing: .075em;
+  color: var(--blue);
+}
+.product-site .note {
+  font: 550 26px/1.2 "Caveat Variable", cursive;
+  letter-spacing: normal;
+  white-space: nowrap;
+  color: var(--blue);
+  transform: rotate(-4deg);
+}
+.product-site .editorial {
+  font: italic 450 1.12em/1.1 "Newsreader Variable", Georgia, serif;
+  letter-spacing: -.032em;
+}
+.product-site .link, .product-site .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  letter-spacing: -.015em;
+  font-weight: 580;
+  line-height: 24px;
+}
+.product-site .link { color: var(--blue); }
+.product-site .link:hover { text-decoration: underline; text-underline-offset: .25em; }
+.product-site .button {
+  font-size: 17px;
+  padding-inline: 22px;
+  min-height: 52px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+.product-site .button:hover { box-shadow: 0 0 0 3px #6993fb55; }
+.product-site .detail h3 {
+  font-weight: 615;
+  font-size: 21px;
+  line-height: 27px;
+  letter-spacing: -.026em;
+}
+.product-site .detail p {
+  font-size: 17px;
+  line-height: 25px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+@media (max-width: 959px) {
+  .product-site .wrap { width: min(700px, 100% - 44px); }
+}
+@media (max-width: 639px) {
+  .product-site .wrap { max-width: 430px; }
+  .product-site .button { padding-inline: clamp(9px, 3.7vw, 16px); min-height: 48px; font-size: 15px; }
+}
+@media (max-width: 359px) {
+  .product-site .button { font-size: 14px; gap: 4px; padding-inline: 8px; }
+}

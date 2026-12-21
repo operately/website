@@ -1,6 +1,7 @@
 ---
 interface LayoutProps {
   title: string;
+  product?: boolean;
   description?: string;
   image?: string;
   twitterCardType?: string;
@@ -9,6 +10,7 @@ interface LayoutProps {
 
 const {
   title,
+  product = false,
   description,
   image,
   twitterCardType = "summary",
@@ -77,7 +79,7 @@ import Footer from "../components/Footer.astro";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+    {!product && <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />}
     <title>{title} - Operately</title>
     {description ? <meta name="description" content={description} /> : null}
     {canonicalUrl ? <link rel="canonical" href={canonicalUrl} /> : null}
@@ -110,7 +112,7 @@ import Footer from "../components/Footer.astro";
     <Posthog />
     <slot name="head" />
   </head>
-  <body>
+  <body class:list={{ "product-site": product }}>
     <div>
       {
         /* a div to wrap the content is necessary for setting the right stacking order between menu and main content */

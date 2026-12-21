@@ -1,0 +1,70 @@
+---
+// Paper's viewport in CSS pixels, followed by the scaled image width and crop origin.
+// The source PNG stays intact so the same capture can open at full resolution.
+type Crop = readonly [width: number, height: number, imageWidth?: number, x?: number, y?: number];
+
+interface Props {
+  src: string;
+  mobile: string;
+  alt: string;
+  crop: Crop;
+  mobileCrop: Crop;
+  priority?: boolean;
+}
+
+const { src, mobile, alt, crop, mobileCrop, priority } = Astro.props;
+const file = (name: string) => `/images/product/${name}.png`;
+
+function viewport([w, h, width = w, x = 0, y = 0]: Crop, prefix: string) {
+  return {
+    [`--${prefix}-ratio`]: `${w} / ${h}`,
+    [`--${prefix}-width`]: `${width / w * 100}%`,
+    [`--${prefix}-left`]: `${-x / w * 100}%`,
+    [`--${prefix}-top`]: `${-y / h * 100}%`,
+  };
+}
+---
+
+<a class="capture" style={{ ...viewport(crop, "desktop"), ...viewport(mobileCrop, "phone") }}
+  href={file(src)} target="_blank" rel="noopener" aria-label={`Open full screenshot of ${alt} in a new tab`}>
+  <picture>
+    <source media="(max-width: 639px)" srcset={file(mobile)} />
+    <img src={file(src)} alt={alt} loading={priority ? "eager" : "lazy"} fetchpriority={priority ? "high" : "auto"} />
+  </picture>
+  <slot />
+</a>
+
+<script>
+  // Follow the browser's choice of capture, including after a device rotation.
+  document.querySelectorAll<HTMLImageElement>(".capture picture img").forEach((image) => {
+    const link = image.closest("a")!;
+    const update = () => { if (image.currentSrc) link.href = image.currentSrc; };
+    image.addEventListener("load", update);
+    update();
+  });
+</script>
+
+<style>
+  .capture {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    container-type: inline-size;
+    aspect-ratio: var(--desktop-ratio);
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px #d2d6d9, 0 18px 42px -15px #19334828, 0 3px 7px -2px #27395110;
+    cursor: zoom-in;
+  }
+  img {
+    position: absolute;
+    width: var(--desktop-width);
+    max-width: none;
+    left: var(--desktop-left);
+    top: var(--desktop-top);
+  }
+  @media (max-width: 639px) {
+    .capture { aspect-ratio: var(--phone-ratio); }
+    img { width: var(--phone-width); left: var(--phone-left); top: var(--phone-top); }
+  }
+</style>

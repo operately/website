@@ -15,6 +15,7 @@ export async function getLatestRelease() {
 
   return {
     version: latestRelease.data.version,
+    title: latestRelease.data.title,
     slug: releaseSlug(latestRelease),
     date: latestRelease.data.date.toISOString()
   };

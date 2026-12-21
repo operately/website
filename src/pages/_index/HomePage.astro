@@ -1,17 +1,48 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { Image } from "astro:assets";
-import goalScreenshot from "./goal.png";
-import projectScreenshot from "./project.png";
+import { ArrowDown, ArrowRight, Expand } from "lucide-react";
+import Screenshot from "../../components/product/Screenshot.astro";
+import GetStarted from "../../components/product/GetStarted.astro";
+import Testimonial from "../../components/product/Testimonial.astro";
+import Tour from "./Tour.astro";
+import Walkthrough from "./Walkthrough.astro";
+import "../../styles/product.css";
+import { getLatestRelease } from "../../utils/releases";
 import CompanyLogos from "./CompanyLogos.astro";
 
 const pageTitle = "Operately: Open Source OKR and Project Management Software";
 const pageDescription =
-  "Open source project management with built-in OKR goal tracking. Run goals, projects, and check-ins with structure that keeps your team aligned. Free to start, self-host in minutes.";
+  "Operately brings your goals, projects, and KPIs together. Track OKRs, manage projects, and review progress with your team. Start free or self-host the open source edition.";
 
-import { getLatestRelease } from "../../utils/releases";
 const latestRelease = await getLatestRelease();
 const signUpUrl = import.meta.env.SIGN_UP_URL || import.meta.env.PUBLIC_SIGN_UP_URL || "https://app.operately.com/sign_up";
+
+const tools = [
+  [
+    "Team spaces",
+    "Give every department a home for its goals, projects, and KPIs."
+  ],
+  [
+    "Discussions",
+    "Share a proposal and keep decisions with the work they affect."
+  ],
+  [
+    "Docs & files",
+    "Write a brief together, leave comments, and find earlier versions."
+  ],
+  [
+    "Task boards",
+    "Plan the week in a list, on a board, or on a calendar."
+  ],
+  [
+    "Project templates",
+    "Reuse the milestones and tasks from a project that went well."
+  ],
+  [
+    "Access controls",
+    "Decide what the company, each team, and outside collaborators can see."
+  ]
+];
 
 const schema = [
   {
@@ -61,258 +92,107 @@ const schema = [
 ];
 ---
 
-<BaseLayout
+<BaseLayout product
   title={pageTitle}
   description={pageDescription}
   image={"/images/social/card-summary-large.png"}
   twitterCardType="summary_large_image"
   schema={schema}
 >
-  <main class="bg-[#FAFAF8]">
-
-    {/* ─── Hero ─── */}
-    <section class="px-6 pt-12 sm:pt-20 lg:px-8">
-      <div class="mx-auto max-w-4xl text-center">
-        {latestRelease && (
-          <a
-            href={`/releases/${latestRelease.slug}`}
-            class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-gray-700 ring-1 ring-gray-300 hover:ring-gray-400 transition-all mb-8"
-          >
-            <span class="inline-block h-1.5 w-1.5 rounded-full bg-green-500"></span>
-            v{latestRelease.version} released
-            <span class="text-operately-blue">What's new &rarr;</span>
-          </a>
-        )}
-
-        <h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl leading-[1.1]">
-          Your team doesn't need another<br class="hidden sm:block" />
-          blank canvas. It needs a system.
-        </h1>
-        <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-700">
-          Operately connects goals to projects with built-in check-ins and progress tracking.
-          Open source. Self-host or use the cloud. Free to start.
-        </p>
-
-        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href={signUpUrl}
-            class="rounded-lg bg-gray-900 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-gray-800 transition-colors"
-          >
-            Start free
-          </a>
-          <a
-            href="/install"
-            class="text-sm font-semibold text-gray-700 hover:text-gray-900 transition-colors"
-          >
-            Self-host in 5 minutes &rarr;
-          </a>
-        </div>
-      </div>
-
-      {/* Hero screencast */}
-      <div class="mx-auto mt-16 max-w-5xl">
-        <div class="rounded-2xl bg-white p-3 shadow-[0_2px_8px_rgba(0,0,0,0.04),0_8px_32px_rgba(0,0,0,0.08)] ring-1 ring-gray-100">
-          <video
-            autoplay
-            loop
-            muted
-            playsinline
-            class="w-full rounded-xl aspect-video"
-          >
-            <source
-              src="https://website-assets.operately.com/operately-homepage-screencast-v1.mp4"
-              type="video/mp4"
-            />
-          </video>
-        </div>
+  <main>
+    <section class="intro">
+      <h1>
+        Move the business<span class="line"></span> <span class="forward">forward<svg aria-hidden="true" viewBox="0 0 239 20">
+          <path d="M3 15Q94 -2 235 7Q139 6 75 16" fill="none" stroke="#0055ff" stroke-width="3.2" stroke-linecap="round" />
+        </svg></span><br class="desktop" /> without
+        <span class="editorial">chasing everyone.</span>
+      </h1>
+      <p>Operately brings your goals, projects, and KPIs together.<br class="desktop" />
+        See who’s responsible, what’s on track, and where you’re needed.</p>
+      <div class="actions">
+        <a class="button" href={signUpUrl}>Get started <ArrowRight size={19} /></a>
+        <a class="button secondary" href="#features">See how it works <ArrowDown size={19} /></a>
       </div>
     </section>
 
+    <div class="map">
+      <div class="note" aria-hidden="true">One view across teams
+        <svg viewBox="0 0 72 46" width="72" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9C20 4 46 1 41 18S20 24 28 13Q44 0 65 40M53 34L66 42 68 28" />
+        </svg>
+      </div>
+      <Screenshot src="map" mobile="mobile-map" crop={[2560, 1404]} mobileCrop={[810, 1640]}
+        alt="Northstar Digital’s Work Map showing team goals, projects, owners, progress, and three pinned KPIs" priority />
+      <a class="link full-map" href="/images/product/map.png" target="_blank" rel="noopener">View the full Work Map <Expand size={16} /></a>
+    </div>
     <CompanyLogos />
+    <Walkthrough />
+    <Tour />
+    <Testimonial author="Ishmeet">“It takes very little effort to get useful structure out of it, and I like that it guides me and my team toward a way of working instead of making me spend time designing the system myself.”</Testimonial>
 
-    {/* ─── Testimonial 1 ─── */}
-    <section class="px-6 py-10 lg:px-8">
-      <blockquote class="mx-auto max-w-2xl text-center">
-        <p class="text-lg text-gray-700 italic leading-8">
-          "We finally have one place where goals and daily work are connected. No more status
-          meetings just to figure out where things stand."
-        </p>
-        <footer class="mt-4 text-sm text-gray-500">
-          <span class="font-medium text-gray-900">Sarah C.</span> · Head of Product
-        </footer>
-      </blockquote>
-    </section>
-
-    {/* ─── Goals section ─── */}
-    <section class="px-6 py-16 lg:px-8">
-      <div class="mx-auto max-w-7xl">
-        <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
-          <div>
-            <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-              Goals that stay alive
-            </h2>
-            <p class="mt-6 text-lg leading-8 text-gray-700">
-              Set goals with measurable targets. Connect them to projects.
-              See progress automatically as work advances. No more goals
-              forgotten in a spreadsheet until the quarterly review.
-            </p>
-            <dl class="mt-8 space-y-4">
-              <div class="flex gap-3">
-                <div class="flex-shrink-0 mt-1 h-5 w-5 rounded-full bg-operately-blue flex items-center justify-center">
-                  <svg class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                </div>
-                <p class="text-gray-700"><strong class="text-gray-900">Measurable targets.</strong> Not vague aspirations</p>
-              </div>
-              <div class="flex gap-3">
-                <div class="flex-shrink-0 mt-1 h-5 w-5 rounded-full bg-operately-blue flex items-center justify-center">
-                  <svg class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                </div>
-                <p class="text-gray-700"><strong class="text-gray-900">Automatic progress.</strong> From connected projects</p>
-              </div>
-              <div class="flex gap-3">
-                <div class="flex-shrink-0 mt-1 h-5 w-5 rounded-full bg-operately-blue flex items-center justify-center">
-                  <svg class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                </div>
-                <p class="text-gray-700"><strong class="text-gray-900">Regular reviews.</strong> Built-in reminders keep them on schedule</p>
-              </div>
-            </dl>
-          </div>
-          <div class="rounded-2xl bg-white p-3 shadow-[0_2px_8px_rgba(0,0,0,0.04),0_8px_32px_rgba(0,0,0,0.08)] ring-1 ring-gray-100">
-            <Image
-              src={goalScreenshot}
-              alt="Goal tracking in Operately"
-              class="w-full rounded-xl"
-            />
-          </div>
-        </div>
+    <section class="wrap more">
+      <div class="more-header">
+        <h2 class="heading">More ways to work together.</h2>
+        <a class="link" href="/features/">See all features <ArrowRight size={19} /></a>
       </div>
-    </section>
-
-    {/* ─── Testimonial 2 ─── */}
-    <section class="px-6 py-10 lg:px-8">
-      <blockquote class="mx-auto max-w-2xl text-center">
-        <p class="text-lg text-gray-700 italic leading-8">
-          "The weekly check-ins changed our culture. People actually know what others are
-          working on now without asking."
-        </p>
-        <footer class="mt-4 text-sm text-gray-500">
-          <span class="font-medium text-gray-900">James R.</span> · CTO
-        </footer>
-      </blockquote>
-    </section>
-
-    {/* ─── Projects section ─── */}
-    <section class="px-6 py-16 lg:px-8">
-      <div class="mx-auto max-w-7xl">
-        <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
-          <div class="order-2 lg:order-1 rounded-2xl bg-white p-3 shadow-[0_2px_8px_rgba(0,0,0,0.04),0_8px_32px_rgba(0,0,0,0.08)] ring-1 ring-gray-100">
-            <Image
-              src={projectScreenshot}
-              alt="Project management in Operately"
-              class="w-full rounded-xl"
-            />
-          </div>
-          <div class="order-1 lg:order-2">
-            <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-              Projects that don't need babysitting
-            </h2>
-            <p class="mt-6 text-lg leading-8 text-gray-700">
-              Every project has an owner, milestones, and regular check-ins.
-              Progress flows upward automatically. No one has to chase anyone
-              for status.
-            </p>
-            <dl class="mt-8 space-y-4">
-              <div class="flex gap-3">
-                <div class="flex-shrink-0 mt-1 h-5 w-5 rounded-full bg-operately-blue flex items-center justify-center">
-                  <svg class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                </div>
-                <p class="text-gray-700"><strong class="text-gray-900">Clear ownership.</strong> Every project has a champion</p>
-              </div>
-              <div class="flex gap-3">
-                <div class="flex-shrink-0 mt-1 h-5 w-5 rounded-full bg-operately-blue flex items-center justify-center">
-                  <svg class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                </div>
-                <p class="text-gray-700"><strong class="text-gray-900">Built-in check-ins.</strong> Async progress updates on schedule</p>
-              </div>
-              <div class="flex gap-3">
-                <div class="flex-shrink-0 mt-1 h-5 w-5 rounded-full bg-operately-blue flex items-center justify-center">
-                  <svg class="h-3 w-3 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                </div>
-                <p class="text-gray-700"><strong class="text-gray-900">Tied to goals.</strong> Project work feeds goal progress</p>
-              </div>
-            </dl>
-          </div>
-        </div>
+      <div class="tools">
+        {tools.map(([title, body]) => (
+          <div class="detail"><h3>{title}</h3><p>{body}</p></div>
+        ))}
       </div>
+      {latestRelease && (
+        <a class="release" href={`/releases/${latestRelease.slug}`}>
+          <strong>New in v{latestRelease.version}</strong>
+          <span>{latestRelease.title} →</span>
+        </a>
+      )}
     </section>
-
-    {/* ─── Dark section: why Operately ─── */}
-    <section class="bg-gray-900 px-6 py-20 lg:px-8 mt-8">
-      <div class="mx-auto max-w-3xl text-center">
-        <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          Structure that works for you,<br class="hidden sm:block" /> not the other way around
-        </h2>
-        <p class="mt-6 text-lg leading-8 text-gray-300">
-          Most tools give you infinite flexibility and zero guidance. Operately gives your team
-          a clear system: goals with targets, projects with owners, and check-ins that happen
-          on schedule. You get alignment without micromanagement.
-        </p>
-        <div class="mt-12 grid gap-8 sm:grid-cols-3">
-          <div>
-            <p class="text-3xl font-bold text-white">Open source</p>
-            <p class="mt-2 text-sm text-gray-400">Apache 2.0 license. Full transparency.</p>
-          </div>
-          <div>
-            <p class="text-3xl font-bold text-white">Self-hostable</p>
-            <p class="mt-2 text-sm text-gray-400">Deploy on your infrastructure in 5 minutes.</p>
-          </div>
-          <div>
-            <p class="text-3xl font-bold text-white">Flat pricing</p>
-            <p class="mt-2 text-sm text-gray-400">No per-seat fees. Add people freely.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {/* ─── Testimonial 3 ─── */}
-    <section class="px-6 py-10 lg:px-8">
-      <blockquote class="mx-auto max-w-2xl text-center">
-        <p class="text-lg text-gray-700 italic leading-8">
-          "Open source mattered to us for compliance reasons, but honestly we stayed because
-          the structure just works. Our team of 12 runs smoother than when we were 6 and
-          using Notion."
-        </p>
-        <footer class="mt-4 text-sm text-gray-500">
-          <span class="font-medium text-gray-900">Priya S.</span> · Operations Lead
-        </footer>
-      </blockquote>
-    </section>
-
-    {/* ─── CTA ─── */}
-    <section class="px-6 py-20 lg:px-8">
-      <div class="mx-auto max-w-2xl text-center">
-        <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-          Try it with your team
-        </h2>
-        <p class="mt-4 text-lg text-gray-600">
-          Free to start. No credit card. Ready in minutes.
-        </p>
-        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href={signUpUrl}
-            class="rounded-lg bg-gray-900 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-gray-800 transition-colors"
-          >
-            Start free on Cloud
-          </a>
-          <a
-            href="/self-hosted"
-            class="rounded-lg border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-900 hover:border-gray-400 transition-colors"
-          >
-            Self-host Operately
-          </a>
-        </div>
-      </div>
-    </section>
-
+    <GetStarted>
+      <Fragment slot="title">A management routine,<br /><span class="editorial">ready to use.</span></Fragment>
+      Start with a single project or your team’s OKRs. Operately reminds owners to check in and gives reviewers one place to follow up.
+    </GetStarted>
   </main>
 </BaseLayout>
+
+<style>
+  .intro { padding: 56px 16px 0; text-align: center; }
+  h1 { font-weight: 650; font-size: clamp(48px, 7.7vw, 72px); line-height: 1.1; letter-spacing: -.047em; }
+  .forward { position: relative; }
+  .forward svg { position: absolute; width: 94%; left: 4%; top: 88%; }
+  .intro p { margin: 25px auto 0; max-width: 660px; color: #464d59; font-size: 20px; line-height: 30px; }
+  .actions { display: flex; justify-content: center; gap: 14px; margin-top: 30px; }
+  .actions .button { color: white; background: #161b26; }
+  .actions .secondary { color: inherit; background: transparent; border-color: #bcbfc5; }
+  .map { width: min(1200px, 100% - 64px); position: relative; margin: 52px auto 0; text-align: center; }
+  .map .note { position: absolute; top: -72px; left: 38px; font-size: 24px; }
+  .map svg { position: absolute; left: 100%; top: 20px; }
+  .map .full-map { display: none; }
+  .more { max-width: 1160px; padding-block: 86px; }
+  .more-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 42px 40px; margin-block: 44px; }
+  .release { display: flex; align-items: baseline; gap: 20px; font-size: 16px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .release strong { color: var(--blue); white-space: nowrap; font-weight: 650; font-size: 15px; }
+  .release:hover span { text-decoration: underline; }
+  @media (max-width: 1119px) { .map .note { display: none; } }
+  @media (max-width: 959px) {
+    .tools { grid-template-columns: repeat(2, 1fr); gap: 26px; }
+    .more-header { flex-direction: column; align-items: start; }
+  }
+  @media (max-width: 699px) {
+    .intro { padding: 40px 8px 0; }
+    h1 { font-size: min(10.5vw, 52px); }
+    h1 .line, h1 .editorial { display: block; }
+    h1 .editorial { font-size: 1.21em; margin-top: 9px; }
+    .desktop { display: none; }
+    .intro p { margin-top: 11px; padding-inline: 12px; font-size: 17px; line-height: 25px; text-wrap: balance; }
+    .actions { margin-top: 24px; gap: 9px; }
+    .map { width: calc(100% - 40px); margin-top: 36px; }
+    .more { padding-block: 56px; }
+    .tools { grid-template-columns: 1fr; margin-block: 32px; }
+    .release { flex-direction: column; gap: 6px; }
+  }
+  @media (max-width: 639px) {
+    .map { max-width: 430px; }
+    .map .full-map { display: inline-flex; margin-top: 14px; }
+  }
+</style>

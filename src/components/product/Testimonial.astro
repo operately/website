@@ -1,0 +1,36 @@
+---
+interface Props {
+  author: "Ishmeet" | "Alex";
+}
+const { author } = Astro.props;
+---
+
+<figure>
+  <blockquote><slot /></blockquote>
+  {author === "Ishmeet" ? (
+    <figcaption>Ishmeet T. · Infrastructure Engineering<span>On-Ramp Indiana, Inc</span></figcaption>
+  ) : (
+    <figcaption>Alex M. · Product Manager, SuperPlane</figcaption>
+    <a class="link" href="/ai/">See how Operately works with AI →</a>
+  )}
+</figure>
+
+<style>
+  figure { background: var(--wash); padding: 64px 22px; text-align: center; }
+  blockquote {
+    font: italic 460 clamp(27px, 3vw, 36px)/1.23 "Newsreader Variable", Georgia, serif;
+    letter-spacing: -.024em;
+    max-width: 845px;
+    margin: auto;
+    text-wrap: balance;
+  }
+  figcaption { margin-top: 22px; font-weight: 560; color: var(--muted); }
+  span::before { content: ", "; }
+  a { margin-top: 22px; }
+  @media (max-width: 639px) {
+    figure { padding-block: 46px; }
+    figcaption { font-size: 15px; }
+    span { display: block; }
+    span::before { content: none; }
+  }
+</style>

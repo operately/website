@@ -1,0 +1,46 @@
+---
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+const signUpUrl = import.meta.env.SIGN_UP_URL || import.meta.env.PUBLIC_SIGN_UP_URL || "https://app.operately.com/sign_up";
+const demoUrl = import.meta.env.PUBLIC_BOOK_A_DEMO_URL?.trim() || "/contact";
+const options = [
+  ["Cloud pricing", "/pricing", "Start free. Paid plans have a flat price per tier, with no per-seat fees."],
+  ["Open source", "https://github.com/operately/operately", "Read the code on GitHub and see how Operately works."],
+  ["Self-hosting", "/install", "Run Operately on your own servers and keep control of your data."],
+];
+---
+
+<section>
+  <h2><slot name="title" /></h2>
+  <p><slot /></p>
+  <div class="actions">
+    <a href={signUpUrl} class="button">Get started <ArrowRight size={19} /></a>
+    <a href={demoUrl} class="link">Book a demo <ArrowUpRight size={19} /></a>
+  </div>
+  <div class="options">
+    {options.map(([name, href, description]) => (
+      <div>
+        <h3><a href={href} class="link">{name} <ArrowUpRight size={18} /></a></h3>
+        <p>{description}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  section { --blue: white; background: #161b26; color: white; padding: 86px 22px 77px; display: grid; justify-items: center; text-align: center; gap: 34px; }
+  h2 { font-weight: 620; font-size: clamp(32px, 5vw, 56px); line-height: 1.18; letter-spacing: -.048em; text-wrap: balance; }
+  section > p { font-size: 20px; line-height: 1.5; color: #dee3ee; max-width: 680px; text-wrap: balance; }
+  .actions { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; justify-content: center; }
+  .actions .button { color: #161b26; background: white; }
+  .options { display: flex; width: min(100%, 1060px); justify-content: space-between; gap: 25px; text-align: left; padding-top: 40px; border-top: 1px solid #414b5b; }
+  .options div { flex: 1; max-width: 310px; }
+  .options p { color: #d5dce7; margin-top: 8px; }
+  h3 { font-size: 18px; }
+  @media (max-width: 719px) {
+    section { padding-block: 55px; gap: 25px; }
+    section > p { font-size: 17px; }
+    .actions { gap: 16px; }
+    .options { flex-direction: column; padding-top: 26px; max-width: 430px; }
+    .options div { max-width: none; }
+  }
+</style>
