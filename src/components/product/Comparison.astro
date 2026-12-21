@@ -1,0 +1,55 @@
+---
+interface Props {
+  caption: string;
+  columns: string[];
+  rows: [string, ...string[]][];
+}
+
+const { caption, columns, rows } = Astro.props;
+---
+
+<div class="comparison">
+  <table>
+    <caption class="sr-only">{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col"><span class="sr-only">Comparison</span></th>
+        {columns.map((column) => <th scope="col">{column}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map(([label, ...values]) => (
+        <tr>
+          <th scope="row">{label}</th>
+          {values.map((value, i) => (
+            <td><span aria-hidden="true">{columns[i]}</span>{value}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .comparison { container-type: inline-size; margin-top: 28px; }
+  table { width: 100%; color: #161b26; text-align: left; line-height: 1.5; }
+  th { font-weight: 610; }
+  thead th { white-space: nowrap; }
+  thead th:nth-child(2) { color: #0055ff; }
+  tr { border-bottom: 1px solid #161b2626; }
+  td, th { padding: 15px 12px; vertical-align: top; text-align: left; }
+  th:first-child { padding-left: 0; }
+  td:last-child, th:last-child { padding-right: 0; }
+  td { color: #424b59; }
+  td span { display: none; }
+  @container (width < 720px) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table, tbody { display: block; }
+    tr { display: grid; gap: 8px; padding-block: 18px; }
+    tr:first-child { border-top: 1px solid #161b2626; }
+    th, td { padding: 0; }
+    td { display: grid; grid-template-columns: 40% 1fr; gap: 12px; }
+    td span { display: block; color: #161b26; font-weight: 500; }
+    td:first-of-type span { color: #0055ff; }
+  }
+</style>
