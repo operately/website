@@ -7,6 +7,7 @@
 - [What is Operately?](https://operately.com/what-is-operately/): How goals, projects, owners and check-ins fit together.
 - [Features](https://operately.com/features/): See the Work Map, milestones, tasks, KPIs, reviews and team spaces.
 - [Cloud pricing](https://operately.com/pricing/): Compare the free plan, monthly and yearly team prices, member limits and storage. Operately Cloud charges per team.
+- [Manage company billing](https://operately.com/help/manage-company-billing/): Change a Cloud plan, find invoices, resolve payment issues or cancel a subscription.
 - [Self-hosting](https://operately.com/self-hosted/): Compare hosting options and support.
 - [Release notes](https://operately.com/releases/): Find changes by version.
 
