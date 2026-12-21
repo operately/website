@@ -1,5 +1,4 @@
 ---
-import { render } from "astro:content";
 import { getLibraryArticles } from "../../utils/library/content";
 import LibraryArticle from "../../layouts/LibraryArticle.astro";
 
@@ -7,6 +6,7 @@ export async function getStaticPaths() {
   return (await getLibraryArticles()).map((article) => ({ params: { slug: article.id }, props: { article } }));
 }
 const { article } = Astro.props;
-const { Content } = await render(article);
+// A concurrent production build rewrites Astro's content manifest without the local guides.
+const { default: Content } = await import(`../../content/library/${article.id}.mdx`);
 ---
 <LibraryArticle article={article}><Content /></LibraryArticle>
