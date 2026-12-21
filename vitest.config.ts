@@ -12,6 +12,6 @@ export default defineConfig({
       "src/utils/templates/*.spec.ts",
       "src/components/Select/*.spec.tsx",
     ],
-    setupFiles: ["./src/components/library-preview/shell/test-setup.ts"],
+    setupFiles: ["./src/components/library-preview/shell/vitest.setup.ts"],
   },
 });
