@@ -1,0 +1,60 @@
+---
+title: Manage company billing
+description: Change your Operately Cloud plan, find invoices, update your payment method, resolve billing warnings or cancel a subscription.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+On Operately Cloud, [account owners](/help/add-another-owner) and [administrators](/help/add-administrator) can manage billing. Each company has its own plan. If you belong to several companies, [switch to the one you want to manage](/help/switch-organization-account) first.
+
+Click the company name in the top navigation, then choose **Company Admin** → **Manage plan** to open **Billing**.
+
+- **Current plan** shows your plan and, for paid subscriptions, when it renews or ends.
+- **Usage and limits** shows your active member count and storage use against your plan’s limits.
+- **Status details** shows pending changes and payment issues.
+
+## Change your plan
+
+[Compare Cloud plans](/pricing/) for current prices, member limits and storage. Operately charges one price for the whole company.
+
+<Steps>
+1. Under **Actions**, click **Change plan**.
+2. Choose **Monthly** or **Yearly** and select a plan. For yearly billing, check the full amount billed each year.
+3. If you’re on Free, click **Continue to checkout** and enter your payment details. If you’re already on a paid plan, review the effective date and any usage warnings, then click **Change plan** to confirm.
+</Steps>
+
+Upgrades take effect immediately. Downgrades take effect at the next renewal. If you keep the same plan, switching to yearly billing takes effect immediately and switching back to monthly takes effect at renewal.
+
+If you left checkout before finishing, click **Complete upgrade** on the Billing page to start checkout again. If you see **Confirming your upgrade**, the page updates automatically when your plan becomes active.
+
+## Find invoices or update your payment method
+
+On a paid plan, scroll to **Actions** on the Billing page.
+
+- Click **View billing history** for invoices, receipts and past payments.
+- Click **Update payment method** to change the card used for renewals.
+
+## Cancel a paid plan
+
+Canceling moves your company to Free at the end of the current billing period. You keep your company and its work.
+
+<Steps>
+1. Under **Actions**, click **Review cancellation**. This opens a preview of the change.
+2. Check **Paid access until** and compare your current usage with the Free plan limits. If you’re over a limit, [some actions may pause](#resolve-a-plan-limit-warning) when the plan changes.
+3. Click **Schedule cancellation** to confirm.
+</Steps>
+
+To undo a scheduled cancellation, return to **Billing** before the paid period ends and click **Keep current plan**.
+
+## Resolve a plan limit warning
+
+If you see **This company is over its plan limits**, check which limit you’ve reached. Owners and administrators can click **Review billing** in the warning to compare plans.
+
+- **Active members** — Adding or restoring people pauses until there’s room. Check whether anyone who left the company [still has access](/help/remove-team-member), or choose a plan with a higher member limit.
+- **Storage used** — File uploads pause when you run out of storage. Free up space or [contact us](/contact/) about adding storage.
+
+## Resolve a payment issue
+
+If you see **Payment issue requires attention**, click **Review billing** and choose **Update payment method** before the deadline shown. If the payment remains overdue, the company becomes read-only.
+
+Owners and administrators can still open **Billing** while the company is read-only. If you don’t see **Review billing**, ask an owner or administrator to resolve the payment issue.

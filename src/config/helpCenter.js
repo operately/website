@@ -493,6 +493,10 @@ export default function helpCenterSidebar() {
           },
           { label: "Rename organization", link: "/help/rename-organization" },
           {
+            label: "Manage company billing",
+            link: "/help/manage-company-billing",
+          },
+          {
             label: "Set up company policies",
             link: "/help/company-policies",
           },
