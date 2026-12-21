@@ -1,45 +1,46 @@
-<div class="max-w-3xl mx-auto px-6">
-  <article class="prose lg:prose-lg prose-a:text-operately-blue">
-    <h1>Why open source?</h1>
+<article>
+  <p class="label">Open source</p>
+  <h1>Why we build <span class="editorial">in the open.</span></h1>
+  <p class="lead">
+    Your team puts its goals, decisions, and unfinished work in Operately.
+    You should be able to see how the software works and choose where it runs.
+  </p>
 
-    <p class="lead">
-      Simple: <strong>Business software needs a reset</strong>. The era of
-      bloated companies charging you for every person who needs to see a task is
-      ending. Future products should be sustainable, open, and transparent.
-    </p>
+  <h2>Read the code. Change it.</h2>
+  <p>
+    If a check-in works differently on your team, you can trace it from the form to the database.
+    Fix a bug, adapt the workflow, or send us a pull request.
+    The <a href="https://github.com/operately/operately">Operately repository</a> is public.
+  </p>
 
-    <h3>Open code, faster progress</h3>
-    <p>
-      We're building Operately in the open because the best ideas can come from
-      anywhere. Bug fixes, features, improvements – software thrives when smart
-      people can see how it works and make it better.
-    </p>
+  <h2>Run it your way.</h2>
+  <p>
+    You can <a href="/self-hosted/">host the open source edition yourself</a> for free.
+    The core uses the <a href="https://github.com/operately/operately/blob/main/LICENSE">Apache 2.0 license</a>.
+    Code in <code>app/ee</code> is covered by a separate
+    <a href="https://github.com/operately/operately/blob/main/app/ee/LICENSE">Enterprise Edition license</a>.
+  </p>
 
-    <h3>Full transparency</h3>
-    <p>
-      Your business runs on this software. You should be able to see exactly
-      what it does. No surprises, no dark patterns, no lock-in. Just clean,
-      auditable code that does what it says.
-    </p>
+  <h2>How we make money.</h2>
+  <p>
+    We charge for <a href="/pricing/">Operately Cloud</a>, where we run the servers and handle updates.
+    Teams that run their own servers can also
+    <a href="/contact/?help-type=commercial-license">talk to us about commercial licensing and support</a>.
+  </p>
 
-    <h3>Run it your way</h3>
+  <h2>Share what works.</h2>
+  <p>
+    When a project goes well, the next team should be able to reuse the plan.
+    We share our approach in the <a href="/blueprint/">operations handbook</a>
+    and publish <a href="/library/templates/">templates</a> you can adapt for your own team.
+  </p>
+</article>
 
-    <p>
-      Self-host it. Build on top of it. Make it yours. Your processes are too
-      important to be trapped in someone else's black box.
-    </p>
-
-    <h3>An open foundation for sharing</h3>
-
-    <p>
-      The best business practices should be shared, not hidden behind paywalls.
-      Templates, workflows, processes – when shared and collaborated openly,
-      they create a rising tide that lifts all boats.
-    </p>
-
-    <p class="border-b border-gray-200 pb-6 mb-6">
-      Yes, we offer a hosted version. Yes, we charge for it. But the code is
-      yours, forever. That's our promise.
-    </p>
-  </article>
-</div>
+<style>
+  h1 { font-size: clamp(40px, 5vw, 66px); line-height: 1.1; letter-spacing: -.05em; font-weight: 650; margin-top: 14px; text-wrap: balance; }
+  h2 { font-size: 28px; line-height: 1.2; font-weight: 620; letter-spacing: -.035em; margin-top: 38px; }
+  article > p:not(.label) { margin-top: 12px; color: var(--muted); font-size: clamp(17px, 2vw, 19px); line-height: 1.6; text-wrap: pretty; }
+  article > p.lead:not(.label) { font-size: clamp(20px, 2.5vw, 24px); line-height: 1.45; margin-top: 22px; color: #161b26; }
+  a { color: #064ed2; text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: #161b26; }
+</style>

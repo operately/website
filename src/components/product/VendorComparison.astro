@@ -1,0 +1,56 @@
+---
+import Comparison from "./Comparison.astro";
+
+const rowsByVendor = {
+  Asana: [
+    ["Goals", "All plans", "Advanced and above"],
+    ["Progress updates", "Goal and project check-ins", "Status updates"],
+    ["Timeline", "Work Map timeline", "Timeline view"],
+    ["Gantt charts", "No", "Yes"],
+    ["Portfolios", "No", "Yes"],
+  ],
+  ClickUp: [
+    ["Goals", "All plans", "All plans"],
+    ["Progress updates", "Goal and project check-ins", "Status updates"],
+    ["Built-in docs", "Yes", "Yes"],
+    ["Time tracking", "No", "Yes"],
+    ["Whiteboards", "No", "Yes"],
+  ],
+  "Monday.com": [
+    ["Visual boards", "Task boards", "Customizable boards"],
+    ["Progress updates", "Goal and project check-ins", "Board updates"],
+    ["Workflow automation", "Scheduled check-in reminders", "Custom automations"],
+  ],
+} satisfies Record<string, [string, string, string][]>;
+
+interface Props {
+  vendor: keyof typeof rowsByVendor;
+}
+
+const { vendor } = Astro.props;
+---
+
+<div class="mx-auto mt-16 max-w-4xl">
+  <h2 class="text-2xl font-semibold text-gray-900">Feature comparison</h2>
+  <Comparison
+    caption={`Operately and ${vendor}`}
+    columns={["Operately", vendor]}
+    rows={[
+      ["Cloud pricing", "Flat rate per plan", "Per seat"],
+      ["Open source", "Yes, open source core", "No"],
+      ["Self-hosting", "Yes", "No"],
+      ...rowsByVendor[vendor],
+      ["API access", "Yes", "Yes"],
+      ["AI assistants via MCP", "Yes", "Yes"],
+    ]}
+  />
+  <p class="mt-5 text-gray-600">
+    Compare <a href="/pricing/">Operately plans</a> or see how to
+    <a href="/ai/">connect your AI assistant to Operately</a>.
+  </p>
+</div>
+
+<style>
+  a { color: #0055ff; text-decoration: underline; text-underline-offset: 3px; }
+  a:hover { color: #161b26; }
+</style>

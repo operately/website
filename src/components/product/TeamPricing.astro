@@ -1,0 +1,27 @@
+---
+import Comparison from "./Comparison.astro";
+
+interface Props {
+  members: number;
+}
+const { members } = Astro.props;
+---
+
+<h2 class="heading">What does a team of {members} pay?</h2>
+<p>
+  On Operately Cloud, {members} members fit on Pro for <strong>$49 a month</strong>.
+  You can grow to 30 members at the same price. Compare that with a plan that charges, for example, $10 per person each month.
+</p>
+<Comparison caption="Monthly cost of Operately Cloud compared with an example per-seat price"
+  columns={["Operately Cloud", "$10 per seat"]}
+  rows={[
+    ["10 members", "$0 · Free", "$100"],
+    [`${members} members`, "$49 · Pro", `$${members * 10}`],
+    ["30 members", "$49 · Pro", "$300"],
+  ]}
+/>
+<p>
+  <slot />
+  See <a href="/pricing/">pricing and storage limits</a> or compare Operately with
+  <a href="/vs/asana/">Asana</a> and <a href="/vs/monday/">Monday.com</a>.
+</p>

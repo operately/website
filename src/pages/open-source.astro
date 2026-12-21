@@ -1,23 +1,27 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
+import "../styles/product.css";
 import Statement from "./_open-source/Statement.astro";
 import PublicChannels from "./_open-source/PublicChannels.astro";
 
 const pageTitle = "Why Open Source?";
 const pageDescription =
-  "Business software needs a reset. Operately is building a product that is sustainable, open, and transparent.";
+  "Read the source, understand the licenses, and choose between self-hosting Operately and using Operately Cloud.";
 ---
 
-<BaseLayout
+<BaseLayout product
   title={pageTitle}
   description={pageDescription}
   image={"/images/social/card-summary-large.png"}
   twitterCardType="summary_large_image"
 >
-  <main class="bg-[#FAFAF8] py-8 sm:py-16">
+  <main class="wrap isolate py-10 antialiased sm:py-20">
     <Statement />
     <PublicChannels />
-    <div class="mt-16 mb-8 mx-auto max-w-6xl border-t border-gray-200"></div>
   </main>
 </BaseLayout>
+
+<style>
+  main.wrap { max-width: 760px; }
+</style>

@@ -1,4 +1,5 @@
 ---
+import VendorComparison from "../../components/product/VendorComparison.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const pageTitle = "Operately vs ClickUp";
@@ -76,7 +77,7 @@ const signUpUrl = import.meta.env.PUBLIC_SIGN_UP_URL;
             </li>
             <li class="flex items-start gap-2">
               <span class="mt-0.5 text-gray-400">&#x2022;</span>
-              Per-seat pricing, starts at $7/seat/mo
+              Per-seat pricing on paid plans
             </li>
             <li class="flex items-start gap-2">
               <span class="mt-0.5 text-gray-400">&#x2022;</span>
@@ -120,83 +121,7 @@ const signUpUrl = import.meta.env.PUBLIC_SIGN_UP_URL;
         </div>
       </div>
 
-      {/* Comparison table */}
-      <div class="mx-auto mt-16 max-w-4xl">
-        <h2 class="text-2xl font-semibold text-gray-900">Feature comparison</h2>
-        <div class="mt-8 overflow-hidden rounded-xl border border-gray-200">
-          <table class="w-full text-sm">
-            <thead>
-              <tr class="border-b border-gray-200 bg-gray-50">
-                <th class="px-6 py-3 text-left font-medium text-gray-500"></th>
-                <th class="px-6 py-3 text-center font-medium text-gray-900">Operately</th>
-                <th class="px-6 py-3 text-center font-medium text-gray-900">ClickUp</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-200">
-              <tr>
-                <td class="px-6 py-4 font-medium text-gray-900">Open source</td>
-                <td class="px-6 py-4 text-center text-green-600">Yes</td>
-                <td class="px-6 py-4 text-center text-gray-400">No</td>
-              </tr>
-              <tr>
-                <td class="px-6 py-4 font-medium text-gray-900">Self-hosted option</td>
-                <td class="px-6 py-4 text-center text-green-600">Yes</td>
-                <td class="px-6 py-4 text-center text-gray-400">No</td>
-              </tr>
-              <tr>
-                <td class="px-6 py-4 font-medium text-gray-900">Pricing model</td>
-                <td class="px-6 py-4 text-center">Flat rate</td>
-                <td class="px-6 py-4 text-center">Per seat ($7-12/mo)</td>
-              </tr>
-              <tr>
-                <td class="px-6 py-4 font-medium text-gray-900">OKRs and goals</td>
-                <td class="px-6 py-4 text-center text-green-600">Built-in</td>
-                <td class="px-6 py-4 text-center">Built-in (Business+ plan)</td>
-              </tr>
-              <tr>
-                <td class="px-6 py-4 font-medium text-gray-900">Projects with check-ins</td>
-                <td class="px-6 py-4 text-center text-green-600">Built-in</td>
-                <td class="px-6 py-4 text-center">Via status updates</td>
-              </tr>
-              <tr>
-                <td class="px-6 py-4 font-medium text-gray-900">CLI access</td>
-                <td class="px-6 py-4 text-center text-green-600">Yes</td>
-                <td class="px-6 py-4 text-center text-gray-400">No</td>
-              </tr>
-              <tr>
-                <td class="px-6 py-4 font-medium text-gray-900">API-first design</td>
-                <td class="px-6 py-4 text-center text-green-600">Yes</td>
-                <td class="px-6 py-4 text-center">REST API available</td>
-              </tr>
-              <tr>
-                <td class="px-6 py-4 font-medium text-gray-900">AI agent integration</td>
-                <td class="px-6 py-4 text-center text-green-600">Native</td>
-                <td class="px-6 py-4 text-center">ClickUp Brain (add-on)</td>
-              </tr>
-              <tr>
-                <td class="px-6 py-4 font-medium text-gray-900">Setup complexity</td>
-                <td class="px-6 py-4 text-center text-green-600">Minimal</td>
-                <td class="px-6 py-4 text-center">High (many options)</td>
-              </tr>
-              <tr>
-                <td class="px-6 py-4 font-medium text-gray-900">Built-in docs</td>
-                <td class="px-6 py-4 text-center text-gray-400">No</td>
-                <td class="px-6 py-4 text-center text-green-600">Yes</td>
-              </tr>
-              <tr>
-                <td class="px-6 py-4 font-medium text-gray-900">Time tracking</td>
-                <td class="px-6 py-4 text-center text-gray-400">No</td>
-                <td class="px-6 py-4 text-center text-green-600">Yes</td>
-              </tr>
-              <tr>
-                <td class="px-6 py-4 font-medium text-gray-900">Whiteboards</td>
-                <td class="px-6 py-4 text-center text-gray-400">No</td>
-                <td class="px-6 py-4 text-center text-green-600">Yes</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <VendorComparison vendor="ClickUp" />
 
       {/* Mid-page CTA */}
       <div class="mx-auto mt-12 max-w-4xl rounded-xl bg-gray-50 p-6 text-center">

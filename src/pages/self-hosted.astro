@@ -1,242 +1,102 @@
 ---
+import { ArrowRight } from "lucide-react";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Comparison from "../components/product/Comparison.astro";
+import "../styles/product.css";
 
-const pageTitle = "Self-Hosted Project Management Software | Operately";
-const pageDescription =
-  "Operately is open source, self-hosted project management with built-in goal tracking. Compare to OpenProject, Taiga, and Plane. Deploy on your infrastructure in minutes.";
-
+const title = "Self-Hosted Project Management Software";
+const description = "Run Operately on your own infrastructure with Docker Compose. Compare self-hosting with Operately Cloud for goals, projects, and team check-ins.";
 const schema = {
   "@type": "WebPage",
   "@id": "https://operately.com/self-hosted/#webpage",
   url: "https://operately.com/self-hosted/",
-  name: pageTitle,
-  description: pageDescription,
-  isPartOf: {
-    "@id": "https://operately.com/#website",
-  },
-  about: {
-    "@id": "https://operately.com/#organization",
-  },
+  name: title, description,
+  isPartOf: { "@id": "https://operately.com/#website" },
+  about: { "@id": "https://operately.com/#software", "@type": "SoftwareApplication", name: "Operately" },
 };
+const signUpUrl = import.meta.env.SIGN_UP_URL || import.meta.env.PUBLIC_SIGN_UP_URL || "https://app.operately.com/sign_up";
 ---
 
-<BaseLayout
-  title={pageTitle}
-  description={pageDescription}
-  image="/images/social/card-summary-large.png"
-  twitterCardType="summary_large_image"
-  schema={schema}
->
-  <main class="bg-[#FAFAF8] py-8 sm:py-16">
-    <div class="mx-auto max-w-5xl px-6 lg:px-8">
-      <div class="mx-auto max-w-3xl text-center">
-        <p class="text-sm font-semibold uppercase tracking-wide text-operately-blue">
-          Deployment options
-        </p>
-        <h1 class="mt-3 text-balance text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">
-          Self-hosted project management with built-in goals
-        </h1>
-        <p class="mt-6 text-lg leading-8 text-gray-600">
-          Operately is open source project management you can deploy on your own infrastructure.
-          Built-in OKR goal tracking, project check-ins, and team alignment. No vendor lock-in,
-          full data control, install in minutes.
-        </p>
+<BaseLayout product title={title} description={description} schema={schema}
+  image="/images/social/card-summary-large.png" twitterCardType="summary_large_image">
+  <main class="isolate antialiased">
+    <header class="wrap">
+      <p class="label">Self-hosted project management</p>
+      <h1>Run Operately on <span class="editorial">your own servers.</span></h1>
+      <p class="lead">Keep goals, projects, and check-ins on infrastructure you control. The open source edition is free to self-host with unlimited members.</p>
+      <div class="actions">
+        <a class="button" href="/install/">Installation guide <ArrowRight size={19} aria-hidden="true" /></a>
+        <a class="link" href="/contact/?help-type=commercial-license">Ask about commercial support <ArrowRight size={18} aria-hidden="true" /></a>
       </div>
+    </header>
 
-      <div class="mx-auto mt-10 flex max-w-3xl flex-col gap-4 sm:flex-row sm:justify-center">
-        <a
-          href="/install"
-          class="inline-flex items-center justify-center rounded-md bg-gray-900 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-gray-800"
-        >
-          Go to installation guide
-        </a>
-        <a
-          href="/contact?help-type=commercial-license"
-          class="inline-flex items-center justify-center rounded-md border border-gray-300 px-5 py-3 text-sm font-semibold text-gray-900 hover:border-operately-blue hover:text-operately-blue"
-        >
-          Ask about commercial self-hosting
-        </a>
+    <section class="hosting">
+      <div class="wrap">
+        <h2 class="heading">Who will run Operately?</h2>
+        <Comparison caption="Self-hosting and Operately Cloud"
+          columns={["Self-hosted", "Operately Cloud"]}
+          rows={[
+            ["Getting started", "Set up a server and a domain", "Create a workspace and invite your team"],
+            ["Maintenance", "Your team manages updates and backups", "Operately manages the service"],
+            ["Storage", "You provision storage", "Included with each plan"],
+            ["Cost", "Free open source edition, plus your infrastructure", "Free for up to 10 people, then flat-rate plans"],
+          ]}
+        />
+        <p>Prefer to leave hosting to us? <a href={signUpUrl}>Start free on Cloud</a> or <a href="/pricing/">see plans and pricing</a>.</p>
       </div>
+    </section>
 
-      <div class="mx-auto mt-16 grid max-w-5xl gap-8 lg:grid-cols-2">
-        <section class="rounded-3xl border border-gray-200 p-8 shadow-sm">
-          <h2 class="text-2xl font-semibold text-gray-900">Choose self-hosted if you want</h2>
-          <ul class="mt-6 list-disc space-y-3 pl-6 text-gray-700 marker:text-operately-blue">
-            <li class="pl-1">Full control over where Operately runs and how it is deployed</li>
-            <li class="pl-1">An environment that matches your own infrastructure, networking, or security constraints</li>
-            <li class="pl-1">A path that connects directly to installation docs and self-hosted operations guides</li>
-            <li class="pl-1">A commercial conversation about self-hosted licensing or support</li>
-          </ul>
-        </section>
-
-        <section class="rounded-3xl border border-gray-200 p-8 shadow-sm">
-          <h2 class="text-2xl font-semibold text-gray-900">Choose Operately Cloud if you want</h2>
-          <ul class="mt-6 list-disc space-y-3 pl-6 text-gray-700 marker:text-operately-blue">
-            <li class="pl-1">The fastest possible setup path</li>
-            <li class="pl-1">No infrastructure or server maintenance</li>
-            <li class="pl-1">A simpler default for teams that do not need deployment control</li>
-            <li class="pl-1">To start using Operately before deciding whether self-hosting is necessary</li>
-          </ul>
-        </section>
+    <section class="wrap setup">
+      <div>
+        <h2 class="heading">Before you install</h2>
+        <p>For a team of up to 30 people, start with one CPU and 2 GB of RAM.
+          You’ll need a domain, Docker, and Docker Compose. Plan for email delivery so people can receive invitations and reset passwords.</p>
+        <p>Read the <a href="/install/">installation guide</a> or see the
+          <a href="/help/self-hosted-installation/">deployment settings</a> for a reverse proxy.</p>
       </div>
-
-      <div class="mx-auto mt-16 max-w-4xl rounded-3xl bg-slate-50 p-8 ring-1 ring-slate-200">
-        <h2 class="text-2xl font-semibold text-gray-900">How Operately compares to other self-hosted tools</h2>
-        <p class="mt-4 text-gray-700">
-          If you are evaluating self-hosted project management options, here is how Operately fits
-          alongside the other tools you are probably looking at.
-        </p>
-        <div class="mt-8 overflow-hidden rounded-xl border border-slate-200 bg-white">
-          <table class="w-full text-sm divide-y divide-gray-100">
-            <thead class="bg-gray-50">
-              <tr class="border-b border-gray-200">
-                <th class="px-5 py-3 text-left font-medium text-gray-500"></th>
-                <th class="px-5 py-3 text-center font-medium text-gray-900">Operately</th>
-                <th class="px-5 py-3 text-center font-medium text-gray-900">OpenProject</th>
-                <th class="px-5 py-3 text-center font-medium text-gray-900">Plane</th>
-                <th class="px-5 py-3 text-center font-medium text-gray-900">Taiga</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200">
-              <tr>
-                <td class="px-5 py-3 font-medium text-gray-900">Built-in goals/OKRs</td>
-                <td class="px-5 py-3 text-center text-green-600">Yes</td>
-                <td class="px-5 py-3 text-center text-gray-400">No</td>
-                <td class="px-5 py-3 text-center text-gray-400">No</td>
-                <td class="px-5 py-3 text-center text-gray-400">No</td>
-              </tr>
-              <tr>
-                <td class="px-5 py-3 font-medium text-gray-900">Project check-ins</td>
-                <td class="px-5 py-3 text-center text-green-600">Built in</td>
-                <td class="px-5 py-3 text-center text-gray-400">No</td>
-                <td class="px-5 py-3 text-center text-gray-400">No</td>
-                <td class="px-5 py-3 text-center text-gray-400">No</td>
-              </tr>
-              <tr>
-                <td class="px-5 py-3 font-medium text-gray-900">Setup time</td>
-                <td class="px-5 py-3 text-center text-green-600">~5 minutes</td>
-                <td class="px-5 py-3 text-center">30-60 min</td>
-                <td class="px-5 py-3 text-center">~15 min</td>
-                <td class="px-5 py-3 text-center">~15 min</td>
-              </tr>
-              <tr>
-                <td class="px-5 py-3 font-medium text-gray-900">Focus</td>
-                <td class="px-5 py-3 text-center">Goals + projects</td>
-                <td class="px-5 py-3 text-center">Traditional PM</td>
-                <td class="px-5 py-3 text-center">Issue tracking</td>
-                <td class="px-5 py-3 text-center">Agile/Scrum</td>
-              </tr>
-              <tr>
-                <td class="px-5 py-3 font-medium text-gray-900">Complexity</td>
-                <td class="px-5 py-3 text-center text-green-600">Focused</td>
-                <td class="px-5 py-3 text-center">Feature-heavy</td>
-                <td class="px-5 py-3 text-center">Moderate</td>
-                <td class="px-5 py-3 text-center">Moderate</td>
-              </tr>
-              <tr>
-                <td class="px-5 py-3 font-medium text-gray-900">Open source</td>
-                <td class="px-5 py-3 text-center text-green-600">Yes (Apache 2.0)</td>
-                <td class="px-5 py-3 text-center text-green-600">Yes (GPL)</td>
-                <td class="px-5 py-3 text-center text-green-600">Yes (AGPL)</td>
-                <td class="px-5 py-3 text-center text-green-600">Yes (MPL)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="mt-6 text-sm text-gray-600">
-          Most self-hosted PM tools focus on task and issue tracking. Operately is different: it
-          connects goals to projects with built-in progress check-ins, so your team stays aligned on
-          outcomes rather than just tracking tasks.
-        </p>
+      <div>
+        <h2 class="heading">After launch</h2>
+        <p>Configure <a href="/help/self-hosted-email-delivery/">email delivery</a>, decide whether to enable
+          <a href="/help/self-hosted-google-sign-in/">Google sign-in</a>, and plan how you’ll
+          <a href="/help/self-hosted-update/">apply updates</a>.</p>
+        <p>Read about the <a href="/open-source/">open source license</a> or
+          <a href="/contact/?help-type=commercial-license">contact us about an Enterprise Edition license</a>.</p>
       </div>
+    </section>
 
-      <div class="mx-auto mt-16 max-w-4xl rounded-3xl bg-slate-50 p-8 ring-1 ring-slate-200">
-        <h2 class="text-2xl font-semibold text-gray-900">What this page is for</h2>
-        <p class="mt-4 text-gray-700">
-          This page is the decision layer between the main marketing site and the technical install docs. If you already know you want to self-host, go straight to the install guide. If you are still comparing cloud vs self-hosted, start here and then follow the next step that matches your situation.
-        </p>
-      </div>
-
-      <div class="mx-auto mt-16 max-w-4xl">
-        <h2 class="text-3xl font-semibold text-gray-900">Common next steps</h2>
-        <div class="mt-8 grid gap-6 sm:grid-cols-2">
-          <a href="/install" class="group block rounded-2xl border border-gray-200 bg-white p-8 shadow-sm transition hover:border-operately-blue hover:bg-slate-50 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-operately-blue focus-visible:ring-offset-2">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-operately-blue">Open guide</p>
-                <h3 class="mt-2 text-lg font-semibold text-gray-900">Installation guide</h3>
-              </div>
-              <span class="text-operately-blue transition group-hover:translate-x-1">→</span>
-            </div>
-            <p class="mt-3 text-sm leading-6 text-gray-600">
-              Use the step-by-step guide if you are ready to download and deploy Operately.
-            </p>
-          </a>
-
-          <a href="/help/self-hosted-installation" class="group block rounded-2xl border border-gray-200 bg-white p-8 shadow-sm transition hover:border-operately-blue hover:bg-slate-50 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-operately-blue focus-visible:ring-offset-2">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-operately-blue">Browse docs</p>
-                <h3 class="mt-2 text-lg font-semibold text-gray-900">Self-hosted help docs</h3>
-              </div>
-              <span class="text-operately-blue transition group-hover:translate-x-1">→</span>
-            </div>
-            <p class="mt-3 text-sm leading-6 text-gray-600">
-              Browse the self-hosted docs for installation, updates, email delivery, beacon, and related setup tasks.
-            </p>
-          </a>
-
-          <a href="/pricing" class="group block rounded-2xl border border-gray-200 bg-white p-8 shadow-sm transition hover:border-operately-blue hover:bg-slate-50 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-operately-blue focus-visible:ring-offset-2">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-operately-blue">Review pricing</p>
-                <h3 class="mt-2 text-lg font-semibold text-gray-900">Pricing</h3>
-              </div>
-              <span class="text-operately-blue transition group-hover:translate-x-1">→</span>
-            </div>
-            <p class="mt-3 text-sm leading-6 text-gray-600">
-              Review cloud plans and the current self-hosted pricing context before deciding which path fits best.
-            </p>
-          </a>
-
-          <a href="/open-source" class="group block rounded-2xl border border-gray-200 bg-white p-8 shadow-sm transition hover:border-operately-blue hover:bg-slate-50 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-operately-blue focus-visible:ring-offset-2">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-wide text-operately-blue">Read context</p>
-                <h3 class="mt-2 text-lg font-semibold text-gray-900">Open source context</h3>
-              </div>
-              <span class="text-operately-blue transition group-hover:translate-x-1">→</span>
-            </div>
-            <p class="mt-3 text-sm leading-6 text-gray-600">
-              Read the broader open source rationale behind Operately if you want product and company context before deployment.
-            </p>
-          </a>
-        </div>
-      </div>
-
-      <div class="mx-auto mt-16 max-w-4xl">
-        <h2 class="text-3xl font-semibold text-gray-900">Questions people usually need answered first</h2>
-        <div class="mt-8 space-y-8">
-          <div>
-            <h3 class="text-lg font-semibold text-gray-900">Can I self-host Operately today?</h3>
-            <p class="mt-2 text-gray-700">
-              Yes. If you are ready to deploy, start with the <a href="/install" class="text-operately-blue hover:underline">installation guide</a>.
-            </p>
-          </div>
-          <div>
-            <h3 class="text-lg font-semibold text-gray-900">Where do I find the operational docs?</h3>
-            <p class="mt-2 text-gray-700">
-              Use the <a href="/help/self-hosted-installation" class="text-operately-blue hover:underline">self-hosted installation docs</a> and the related self-hosted help pages for ongoing setup details.
-            </p>
-          </div>
-          <div>
-            <h3 class="text-lg font-semibold text-gray-900">What if I need a commercial self-hosted setup?</h3>
-            <p class="mt-2 text-gray-700">
-              Start with <a href="/pricing" class="text-operately-blue hover:underline">pricing</a>, then <a href="/contact?help-type=commercial-license" class="text-operately-blue hover:underline">contact us</a> if you need a commercial licensing or support conversation.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+    <section class="wrap alternatives">
+      <h2 class="heading">Comparing self-hosted tools?</h2>
+      <p>Can your team see how a project contributes to a goal? Compare how each tool handles
+        milestones and progress updates.</p>
+      <Comparison caption="Workflows to try in self-hosted project management tools"
+        columns={["Operately", "OpenProject", "Plane", "Taiga"]}
+        rows={[
+          ["Plan the work", "Goals and milestones", "Work packages and Gantt charts", "Work items and cycles", "User stories and sprints"],
+          ["Check progress", "Project check-ins", "Project overview", "Cycle progress", "Sprint burndown"],
+        ]}
+      />
+      <p>See how <a href="/features/#projects">projects work in Operately</a>.</p>
+    </section>
   </main>
 </BaseLayout>
+
+<style>
+  header { padding-block: 64px 72px; text-align: center; }
+  h1 { font-size: clamp(40px, 5.2vw, 68px); line-height: 1.1; letter-spacing: -.05em; font-weight: 650; text-wrap: balance; margin-top: 14px; }
+  .lead { font-size: 20px; max-width: 64ch; margin: 20px auto 0; color: var(--muted); text-wrap: balance; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 26px; margin-top: 28px; }
+  .actions .button { background: #161b26; color: white; }
+  .actions .link { min-height: 44px; }
+  .hosting { background: var(--wash); padding-block: 60px; }
+  section p { max-width: 76ch; color: var(--muted); margin-top: 20px; font-size: 18px; line-height: 1.55; text-wrap: pretty; }
+  section a { color: #064ed2; text-decoration: underline; text-underline-offset: 3px; }
+  section a:hover { color: #161b26; }
+  .setup { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; }
+  .setup, .alternatives { padding-block: 74px; }
+  .alternatives { border-top: 1px solid #161b2626; }
+  @media (max-width: 959px) {
+    header, .hosting, .setup, .alternatives { padding-block: 48px; }
+    .setup { grid-template-columns: 100%; gap: 36px; }
+    .lead, section p { font-size: 17px; }
+  }
+</style>

@@ -95,6 +95,13 @@ const schema = [
   <Fragment slot="head">
     <style>
       @view-transition { navigation: auto; /* enabled! */ }
+      /* Article pages lack Starlight's frame colors. Follow the active syntax theme. */
+      article :global(.expressive-code) {
+        --ec-frm-trmBg: var(--ec-codeBg);
+        --ec-frm-trmTtbBg: var(--ec-codeBg);
+        --ec-frm-trmTtbFg: var(--ec-codeFg);
+        --ec-frm-inlBtnFg: var(--ec-codeFg);
+      }
     </style>
   </Fragment>
 
