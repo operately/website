@@ -40,6 +40,10 @@ export default function helpCenterSidebar() {
     ],
     head: [
       {
+        tag: "link",
+        attrs: { rel: "describedby", type: "text/plain", href: "/llms.txt", title: "Operately documentation for AI agents" },
+      },
+      {
         tag: "script",
         content: posthogSnippet,
       },

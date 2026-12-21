@@ -85,6 +85,9 @@ const schema = [
     },
     offers: {
       "@type": "Offer",
+      name: "Operately Cloud Free",
+      url: "https://operately.com/pricing/#Free",
+      description: "Free for up to 10 people. Paid plans have a flat price per team.",
       price: "0",
       priceCurrency: "USD",
     },
@@ -149,12 +152,16 @@ const schema = [
     </section>
     <GetStarted>
       <Fragment slot="title">A management routine,<br /><span class="editorial">ready to use.</span></Fragment>
-      Start with a single project or your team’s OKRs. Operately reminds owners to check in and gives reviewers one place to follow up.
+      Start with <a class="setup" href="/help/create-project/">a single project</a> or
+      <a class="setup" href="/help/create-goal/">your team’s first goal</a>.
+      Operately reminds owners to check in and gives reviewers one place to follow up.
     </GetStarted>
   </main>
 </BaseLayout>
 
 <style>
+  .setup { text-decoration: underline; text-underline-offset: .18em; }
+  .setup:hover { color: white; }
   .intro { padding: 56px 16px 0; text-align: center; }
   h1 { font-weight: 650; font-size: clamp(48px, 7.7vw, 72px); line-height: 1.1; letter-spacing: -.047em; }
   .forward { position: relative; }

@@ -11,6 +11,43 @@ const plans = [
   { name: "Unlimited", members: null, monthly: 249, yearly: 2496, storage: "1 TB", support: "Dedicated" },
 ];
 
+type Plan = (typeof plans)[number];
+
+function billingPeriods(plan: Plan) {
+  return plan.yearly ? ["monthly", "yearly"] : ["free"];
+}
+
+function memberLimit(plan: Plan) {
+  return plan.members ? `Up to ${plan.members} members` : "Unlimited members";
+}
+
+const schema = {
+  "@type": "SoftwareApplication",
+  "@id": "https://operately.com/#software",
+  name: "Operately",
+  url: "https://operately.com/",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  offers: plans.flatMap((plan) => billingPeriods(plan).map((period) => {
+    // Use the amount charged for the full billing cycle.
+    const price = period === "yearly" ? plan.yearly : plan.monthly;
+    return {
+      "@type": "Offer",
+      name: `Operately Cloud ${plan.name}${period === "free" ? "" : ` (${period})`}`,
+      url: `https://operately.com/pricing/#${plan.name}`,
+      description: `${memberLimit(plan)}, ${plan.storage} storage. No per-seat fees.`,
+      price,
+      priceCurrency: "USD",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price,
+        priceCurrency: "USD",
+        unitText: period === "yearly" ? "year" : "month",
+      },
+    };
+  })),
+};
+
 function signup(plan: string, period: string) {
   if (plan === "Free") return signUpUrl;
 
@@ -25,6 +62,7 @@ function signup(plan: string, period: string) {
 <BaseLayout
   product
   title="Pricing"
+  schema={schema}
   description="Compare Operately Cloud plans. Free for up to 10 people, then one flat price for your team from $49 a month. No per-seat fees."
   image="/images/social/card-summary-large.png"
   twitterCardType="summary_large_image"
@@ -63,7 +101,7 @@ function signup(plan: string, period: string) {
                 <h2 id={plan.name}>{plan.name}</h2>
                 {plan.name === "Pro" && <span>Most popular</span>}
               </div>
-              {(plan.yearly ? ["monthly", "yearly"] : ["free"]).map((period) => (
+              {billingPeriods(plan).map((period) => (
                 <div class:list={["offer", period]}>
                   <p class="rate tabular-nums">
                     <strong>${period === "yearly" ? plan.yearly / 12 : plan.monthly}</strong> / month
@@ -78,7 +116,7 @@ function signup(plan: string, period: string) {
                 </div>
               ))}
               <ul role="list">
-                <li><Users aria-hidden="true" /> {plan.members ? `Up to ${plan.members} members` : "Unlimited members"}</li>
+                <li><Users aria-hidden="true" /> {memberLimit(plan)}</li>
                 <li><HardDrive aria-hidden="true" /> {plan.storage} storage</li>
                 <li><Headphones aria-hidden="true" /> {plan.support} support</li>
                 {plan.name === "Unlimited" && <li><Handshake aria-hidden="true" /> Custom onboarding</li>}
