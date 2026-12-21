@@ -48,7 +48,7 @@ import Posthog from "../components/posthog.astro";
     <meta name="twitter:image" content={socialImageUrl} />
     <Posthog />
   </head>
-  <body class="dark:bg-zinc-800">
+  <body class="dark:bg-zinc-800!">
     <div class="flex min-h-full flex-col font-serif">
       <div
         class="mx-auto flex w-full max-w-7xl items-start justify-center gap-x-8 px-5 py-8 sm:px-6 lg:px-8 lg:py-20"
@@ -58,7 +58,7 @@ import Posthog from "../components/posthog.astro";
             <p>
               <a
                 href="/handbook/"
-                class="text-operately-blue hover:text-operately-dark-blue dark:text-white dark:hover:text-zinc-400 underline"
+                class="text-blue-700 hover:text-blue-900 dark:text-white dark:hover:text-zinc-400 underline"
                 >The Operately Employee Handbook</a
               >
             </p>
@@ -72,7 +72,7 @@ import Posthog from "../components/posthog.astro";
                   Next:{" "}
                   <a
                     href={`/handbook/${frontmatter.nextChapter}/`}
-                    class="text-operately-blue hover:text-operately-dark-blue dark:text-white dark:hover:text-zinc-400 underline"
+                    class="text-blue-700 hover:text-blue-900 dark:text-white dark:hover:text-zinc-400 underline"
                   >
                     {frontmatter.nextChapterTitle}
                   </a>
@@ -83,7 +83,7 @@ import Posthog from "../components/posthog.astro";
         </aside>
 
         <main
-          class="min-w-0 flex-1 lg:mt-10 prose md:prose-lg lg:prose-xl prose-a:text-operately-blue hover:prose-a:text-operately-dark-blue dark:prose-invert dark:prose-a:text-white dark:hover:prose-a:text-zinc-400"
+          class="min-w-0 flex-1 lg:mt-10 prose md:prose-lg lg:prose-xl prose-a:text-blue-700 hover:prose-a:text-blue-900 dark:prose-invert dark:prose-a:text-white dark:hover:prose-a:text-zinc-400"
         >
           <a href="/handbook/" class="inline-flex min-h-11 items-center mb-5 text-base lg:hidden">← Employee Handbook</a>
           <slot />
