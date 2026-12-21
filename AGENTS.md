@@ -119,6 +119,10 @@ Every new page must be linked from at least one existing page's content (body te
 2. Add at least one contextual link from a related page's body content (e.g., a comparison page links from relevant feature pages, an audience page links from the homepage or related pages)
 3. If the page replaces or relates to existing pages, cross-link between them
 
+## Maintaining llms.txt
+
+Review `public/llms.txt` whenever you add or significantly change a feature, integration, or documentation, or move or remove a linked page. Keep it a short guide to the most useful public pages. Update descriptions when workflows change and link to the canonical page for changing details such as prices and versions. Run `npm run build` to verify that every linked page is published and listed in the sitemap.
+
 ## File Structure Notes
 - `/src/pages/` - Main site pages (marketing, landing pages, etc.)
 - `/src/content/docs/help/` - Comprehensive end-user product documentation (step-by-step guides, feature overviews, tutorials)

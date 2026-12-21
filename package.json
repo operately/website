@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev --port 4321",
-    "build": "astro build && node scripts/postprocess-sitemap.mjs",
+    "build": "astro build && node scripts/postprocess-sitemap.mjs && node scripts/check-llms-links.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "test": "node --test",

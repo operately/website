@@ -1,0 +1,37 @@
+# Operately
+
+> Operately is open source software for managing goals, projects and KPIs. Teams can run OKRs, manage projects independently or connect the two in a shared Work Map.
+
+## Product and pricing
+
+- [What is Operately?](https://operately.com/what-is-operately/): How goals, projects, owners and check-ins fit together.
+- [Features](https://operately.com/features/): See the Work Map, milestones, tasks, KPIs, reviews and team spaces.
+- [Cloud pricing](https://operately.com/pricing/): Compare the free plan, monthly and yearly team prices, member limits and storage. Operately Cloud charges per team.
+- [Self-hosting](https://operately.com/self-hosted/): Compare hosting options and support.
+- [Release notes](https://operately.com/releases/): Find changes by version.
+
+## Set up a team
+
+- [Help center](https://operately.com/help/): Find step-by-step instructions for using Operately.
+- [Create a goal](https://operately.com/help/create-goal/): Set an objective and choose who owns it.
+- [Add targets](https://operately.com/help/add-targets-to-goal/): Measure key results for an OKR.
+- [Create a project](https://operately.com/help/create-project/): Start a standalone project or link it to a goal.
+- [Work Map](https://operately.com/help/work-map-overview/): Review how work connects across teams.
+- [KPIs](https://operately.com/help/intro-to-kpis/): Track ongoing metrics.
+
+## AI assistants and integrations
+
+- [AI assistants and MCP](https://operately.com/ai/): Try prompts for reviewing goals, planning work and drafting check-ins.
+- [Connect an MCP client](https://operately.com/help/mcp-connections/): Use `https://app.operately.com/mcp` for Cloud or append `/mcp` to your instance URL. Authorize one company per connection. Choose View only for questions.
+- [ChatGPT setup](https://operately.com/help/mcp-chatgpt/): Connect Operately to ChatGPT.
+- [Claude setup](https://operately.com/help/mcp-claude/): Connect Operately to Claude.
+- [CLI quick start](https://operately.com/help/cli/): Install the CLI, sign in and run a query.
+- [Agent skills](https://operately.com/help/cli-skills/): Install workflow instructions for coding agents.
+- [API tokens](https://operately.com/help/create-api-token/): Create a read-only or full-access token for the HTTP API.
+- [API reference](https://operately.com/help/api/): Browse queries and mutations by resource.
+- [Fetch your profile](https://operately.com/help/api/people/get_me/): Test a read-only token with the sample request and inspect the response.
+
+## Self-hosted installations
+
+- [Install Operately](https://operately.com/install/): Deploy Operately on your own server.
+- [Update Operately](https://operately.com/help/self-hosted-update/): Follow the upgrade instructions for your installed version.
