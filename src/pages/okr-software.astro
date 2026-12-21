@@ -23,6 +23,19 @@ import Comparison from "../components/product/Comparison.astro";
     crop={[2320, 1830]} mobileCrop={[810, 1980]}
     alt="Client retention at 89% against a 95% target, with a checklist and two supporting projects" />
 
+  <section slot="before-comparison" class="wrap hierarchy" id="work-map">
+    <h2 class="heading">See how team goals fit together.</h2>
+    <p>
+      As more teams adopt OKRs, link their goals to a company objective.
+      Filter the <a href="/features/#work-map">Work Map</a> to show only goals.
+      Here, Daniel’s retention target and Sarah’s push for 12 new retainers both support
+      the same objective &mdash; growing recurring revenue.
+    </p>
+    <Screenshot src="goal-tree" mobile="mobile-goal-tree"
+      crop={[2400, 1148]} mobileCrop={[810, 1166]}
+      alt="Work Map filtered to seven goals. Under Grow recurring revenue, Client Services is on track to keep more clients and Sales is at risk of missing its target of 12 new retainers." />
+  </section>
+
   <h2 class="heading">Choosing OKR software</h2>
   <p>
     OKR stands for objectives and key results. An objective describes what you want to achieve. Key results tell you how you’ll measure it.
@@ -42,12 +55,17 @@ import Comparison from "../components/product/Comparison.astro";
     Looking for Quantive? <a href="https://www.workboard.com/news/workboard-acquires-quantive">WorkBoard acquired it</a>.
   </p>
   <p>
-    In Operately, you can start with one goal, add subgoals as more teams get involved, and review
-    them together in the <a href="/features/#work-map">Work Map</a>. The open source edition is
-    <a href="/self-hosted/">free to self-host</a>. Cloud plans have a flat price per team.
+    The open source edition is <a href="/self-hosted/">free to self-host</a>.
+    <a href="/pricing/">Cloud plans</a> have a flat price per team.
   </p>
   <p>
     Read the <a href="/blueprint/">operations handbook</a> or compare Operately with
     <a href="/vs/asana/">Asana</a> and <a href="/vs/monday/">Monday.com</a>.
   </p>
 </ProductLanding>
+
+<style>
+  .hierarchy { padding-block: clamp(54px, 7vw, 80px); border-bottom: 1px solid var(--line); }
+  .hierarchy p { max-width: 72ch; margin-block: 16px 32px; font-size: 18px; color: var(--muted); text-wrap: pretty; }
+  .hierarchy a { color: #064ed2; text-decoration: underline; text-underline-offset: 3px; }
+</style>
