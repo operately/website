@@ -1,34 +1,31 @@
 ---
-title: "Delete company"
-description: "Learn how to permanently delete a company and all its data."
+title: Delete company
+description: How account owners can export their data and permanently delete a company from Operately.
 ---
 
-import { Steps } from '@astrojs/starlight/components';
-import { Aside } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
 import ImageEnhancer from '@/components/ImageEnhancer.astro';
 
 <ImageEnhancer />
 
-Deleting a company is a permanent action that cannot be undone. It removes the company and all associated data, including spaces, projects, goals, tasks, and discussions.
+Only an account owner can delete a company. Administrator access alone doesn’t give you this permission.
 
-<Aside type="danger" title="Warning">
-  This action is irreversible. Once you delete a company, all data will be permanently lost and cannot be recovered.
+<Aside type="danger" title="Deletion is permanent">
+Deleting the company removes all its spaces, goals, projects, tasks, discussions and files. You can’t undo this. If you need a copy, [export the company data](/help/export-company) and download the export before you continue.
 </Aside>
 
-## How to delete a company
+## Delete the company
 
 <Steps>
-1. Click on your company name in the top navigation bar to open the company menu.
-2. Select **Company Admin** from the dropdown menu.
-3. Scroll down to the **Danger Zone** section.
-4. Click **Delete this company**.
-![Screenshot: Danger zone in organization settings](./danger-zone.png)
-5. Read the warning message carefully to ensure you understand the consequences.
-6. Enter the name of the company in the confirmation field.
-7. Click the **Delete company** button to confirm.
-![Screenshot: Confirm deletion dialog](./confirm-deletion.png)
-</Steps>
+1. Click the company name in the top navigation and choose **Company Admin**.
+2. Scroll to **Danger Zone** and click **Delete this company**.
 
-<Aside>
-  Only administrators can delete the company.
-</Aside>
+   ![Screenshot: Delete this company in the Danger Zone section of Company Admin](./danger-zone.png)
+
+3. Check the company name in the warning. If it’s the wrong company, click **Cancel**.
+
+   ![Screenshot: Confirmation asking for the name Northstar Digital, with Delete Company disabled](./confirm-deletion.png)
+
+4. Type the company name exactly as shown.
+5. Click **Delete Company** to confirm.
+</Steps>
