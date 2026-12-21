@@ -1,0 +1,106 @@
+---
+import { ArrowRight } from "lucide-react";
+import BaseLayout from "./BaseLayout.astro";
+import GetStarted from "../components/product/GetStarted.astro";
+import "../styles/product.css";
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  emphasis: string;
+  lead: string;
+  example: string;
+  steps: [string, string][];
+  action: [string, string];
+  closing: string;
+}
+
+const { title, description, heading, emphasis, lead, example, steps, action, closing } = Astro.props;
+const signUpUrl = import.meta.env.SIGN_UP_URL || import.meta.env.PUBLIC_SIGN_UP_URL || "https://app.operately.com/sign_up";
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const schema = {
+  "@type": "WebPage",
+  "@id": url + "#webpage",
+  url, name: title, description,
+  isPartOf: { "@id": "https://operately.com/#website" },
+  about: { "@id": "https://operately.com/#software", "@type": "SoftwareApplication", name: "Operately" },
+};
+---
+
+<BaseLayout product title={title} description={description} schema={schema}
+  image="/images/social/card-summary-large.png" twitterCardType="summary_large_image">
+  <main class="isolate antialiased">
+    <div class="wrap hero">
+      <header>
+        <p class="label">{title}</p>
+        <h1>{heading} <span class="editorial">{emphasis}</span></h1>
+        <p class="lead">{lead}</p>
+        <div class="actions">
+          <a class="button" href={signUpUrl}>Start free <ArrowRight size={19} aria-hidden="true" /></a>
+          <a class="link" href="/pricing/">See pricing <ArrowRight size={18} aria-hidden="true" /></a>
+        </div>
+      </header>
+      <slot name="example" />
+    </div>
+
+    <section class="example">
+      <div class="wrap">
+        <div class="intro">
+          <h2 class="heading">{example}</h2>
+          <a class="link" href={action[1]}>{action[0]} <ArrowRight size={18} aria-hidden="true" /></a>
+        </div>
+        <dl>
+          {steps.map(([name, body], i) => (
+            <div>
+              <dt><span aria-hidden="true">0{i+1}</span>{name}</dt>
+              <dd>{body}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+    <section class="wrap compare">
+      <slot />
+    </section>
+    <GetStarted>
+      <Fragment slot="title">{closing}</Fragment>
+      Start free on Operately Cloud with up to 10 people. No credit card required.
+    </GetStarted>
+  </main>
+</BaseLayout>
+
+<style>
+  .hero { display: grid; grid-template-columns: 39% 56%; justify-content: space-between; align-items: center; padding-block: 72px 92px; }
+  h1 { font-size: clamp(46px, 4.8vw, 66px); line-height: 1.09; font-weight: 650; letter-spacing: -.052em; text-wrap: balance; margin-top: 16px; }
+  .lead { color: var(--muted); margin-top: 22px; font-size: 20px; line-height: 1.5; text-wrap: pretty; max-width: 43ch; }
+  .actions, .intro { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; }
+  .actions { margin-top: 28px; }
+  .actions .button { background: #161b26; color: white; }
+  .link { min-height: 44px; }
+  .example { background: var(--wash); padding-block: 72px; }
+  .intro { justify-content: space-between; }
+  .intro h2 { max-width: 32ch; }
+  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; margin-top: 40px; }
+  dt { font-size: 21px; font-weight: 620; letter-spacing: -.03em; }
+  dt span { display: block; font: 580 27px/1.2 "Caveat Variable", cursive; color: var(--blue); margin-bottom: 8px; }
+  dd { color: var(--muted); font-size: 17px; margin-top: 8px; text-wrap: pretty; }
+  .compare { padding-block: 80px; }
+  .compare > :global(p) { font-size: 18px; margin-top: 18px; color: var(--muted); max-width: 76ch; text-wrap: pretty; }
+  .compare :global(a) { color: #064ed2; text-decoration: underline; text-underline-offset: 3px; }
+  .compare :global(a:hover) { color: #161b26; }
+  @media (max-width: 959px) {
+    .hero { grid-template-columns: 100%; gap: 36px; padding-block: 42px 60px; }
+    .example, .compare { padding-block: 54px; }
+    dl { grid-template-columns: 100%; gap: 26px; margin-top: 26px; }
+    dt span { display: inline; margin-right: 12px; }
+    .intro { display: block; }
+    .intro a { margin-top: 8px; }
+  }
+  @media (max-width: 639px) {
+    h1 { font-size: clamp(38px, 10.5vw, 46px); }
+    .hero { padding-top: 28px; gap: 28px; }
+    .lead, .compare > :global(p) { font-size: 17px; margin-top: 16px; }
+    .actions { margin-top: 22px; gap: 12px; }
+  }
+</style>
