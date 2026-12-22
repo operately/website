@@ -20,7 +20,7 @@ const signUpUrl = import.meta.env.SIGN_UP_URL || import.meta.env.PUBLIC_SIGN_UP_
 <BaseLayout product title={title} description={description} schema={schema}
   image="/images/social/card-summary-large.png" twitterCardType="summary_large_image">
   <main class="isolate antialiased">
-    <header class="wrap">
+    <div class="wrap intro">
       <p class="label">Self-hosted project management</p>
       <h1>Run Operately on <span class="editorial">your own servers.</span></h1>
       <p class="lead">Keep goals, projects, and check-ins on infrastructure you control. The open source edition is free to self-host with unlimited members.</p>
@@ -28,7 +28,7 @@ const signUpUrl = import.meta.env.SIGN_UP_URL || import.meta.env.PUBLIC_SIGN_UP_
         <a class="button" href="/install/">Installation guide <ArrowRight size={19} aria-hidden="true" /></a>
         <a class="link" href="/contact/?help-type=commercial-license">Ask about commercial support <ArrowRight size={18} aria-hidden="true" /></a>
       </div>
-    </header>
+    </div>
 
     <section class="hosting">
       <div class="wrap">
@@ -81,7 +81,7 @@ const signUpUrl = import.meta.env.SIGN_UP_URL || import.meta.env.PUBLIC_SIGN_UP_
 </BaseLayout>
 
 <style>
-  header { padding-block: 64px 72px; text-align: center; }
+  .intro { padding-block: 64px 72px; text-align: center; }
   h1 { font-size: clamp(40px, 5.2vw, 68px); line-height: 1.1; letter-spacing: -.05em; font-weight: 650; text-wrap: balance; margin-top: 14px; }
   .lead { font-size: 20px; max-width: 64ch; margin: 20px auto 0; color: var(--muted); text-wrap: balance; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 26px; margin-top: 28px; }
@@ -95,7 +95,7 @@ const signUpUrl = import.meta.env.SIGN_UP_URL || import.meta.env.PUBLIC_SIGN_UP_
   .setup, .alternatives { padding-block: 74px; }
   .alternatives { border-top: 1px solid #161b2626; }
   @media (max-width: 959px) {
-    header, .hosting, .setup, .alternatives { padding-block: 48px; }
+    .intro, .hosting, .setup, .alternatives { padding-block: 48px; }
     .setup { grid-template-columns: 100%; gap: 36px; }
     .lead, section p { font-size: 17px; }
   }
