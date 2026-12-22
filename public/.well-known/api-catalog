@@ -1,0 +1,21 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://app.operately.com/api/external/v1/",
+      "service-doc": [
+        { "href": "https://operately.com/help/api/", "type": "text/html", "title": "Operately HTTP API v1" },
+        { "href": "https://operately.com/help/create-api-token/", "type": "text/html", "title": "API tokens" }
+      ],
+      "status": [{ "href": "https://status.operately.com/", "type": "text/html" }]
+    },
+    {
+      "anchor": "https://app.operately.com/mcp",
+      "service-doc": [
+        { "href": "https://operately.com/help/mcp-connections/", "type": "text/html", "title": "Operately MCP" }
+      ],
+      "service-meta": [
+        { "href": "https://app.operately.com/.well-known/oauth-protected-resource/mcp", "type": "application/json" }
+      ]
+    }
+  ]
+}

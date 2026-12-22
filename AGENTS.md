@@ -123,6 +123,8 @@ Every new page must be linked from at least one existing page's content (body te
 
 Review `public/llms.txt` whenever you add or significantly change a feature, integration, or documentation, or move or remove a linked page. Keep it a short guide to the most useful public pages. Update descriptions when workflows change and link to the canonical page for changing details such as prices and versions. Run `npm run build` to verify that every linked page is published and listed in the sitemap.
 
+When updating the Operately CLI skill, refresh the release URL, description and SHA-256 digest together in `public/.well-known/agent-skills/index.json`. Verify the digest against the downloaded release archive. Keep the URL pinned to a specific release.
+
 ## File Structure Notes
 - `/src/pages/` - Main site pages (marketing, landing pages, etc.)
 - `/src/content/docs/help/` - Comprehensive end-user product documentation (step-by-step guides, feature overviews, tutorials)
