@@ -1,0 +1,32 @@
+.product-site .faq {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 40px;
+  padding-block: 96px;
+
+  .link { margin-top: 14px; }
+  details { border-bottom: 1px solid #161b2626; }
+  details:first-child { border-top: 1px solid #161b2626; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; cursor: pointer; padding: 22px 0; list-style: none; font-size: 20px; letter-spacing: -.026em; font-weight: 590; }
+  summary::-webkit-details-marker { display: none; }
+  :is(summary, a):focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  summary:hover, details p a { color: var(--blue); }
+  summary svg { flex: none; margin-right: 5px; color: var(--blue); stroke-width: 1.8; }
+  details[open] svg { transform: rotate(45deg); }
+  details[open] { padding-bottom: 24px; }
+  details[open] summary { padding-bottom: 10px; }
+  details p { color: var(--muted); font-size: 17px; line-height: 1.55; max-width: 64ch; text-wrap: pretty; }
+  details p + p { margin-top: 12px; }
+  details p a { text-decoration: underline; text-underline-offset: 3px; }
+  details p a:hover { color: #161b26; }
+
+  @media (max-width: 959px) {
+    grid-template-columns: 100%;
+    padding-block: 64px;
+    gap: 24px;
+    .link { margin-top: 8px; }
+  }
+  @media (max-width: 639px) {
+    summary { font-size: 18px; }
+  }
+}
