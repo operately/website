@@ -33,7 +33,7 @@ const resources = [
 <BaseLayout product title={title} description={description} schema={schema}
   image="/images/social/card-summary-large.png" twitterCardType="summary_large_image">
   <main class="wrap isolate antialiased">
-    <header>
+    <div>
       <p class="label">Contact Operately</p>
       <h1>Get in <span class="editorial">touch.</span></h1>
       <p class="intro">Email our team directly or start a draft here. You’ll send it from your own email app.</p>
@@ -41,7 +41,7 @@ const resources = [
         <a id="contact-address" href={`mailto:${email}`}>{email}</a>
         <CopyButton target="contact-address" label="Copy email address" />
       </div>
-    </header>
+    </div>
 
     <form id="contact-form" hidden>
       <div>

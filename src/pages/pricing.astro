@@ -70,11 +70,11 @@ function signup(plan: string, period: string) {
 >
   <main class="isolate antialiased">
     <section class="wrap pricing" aria-labelledby="pricing-title">
-      <header>
+      <div class="intro">
         <p class="label">Operately Cloud pricing</p>
         <h1 id="pricing-title">One price for <span class="editorial">your whole team.</span></h1>
         <p class="lead">Start free with up to 10 people. No per-seat fees on any plan.</p>
-      </header>
+      </div>
 
       <fieldset>
         <legend class="sr-only">Billing cycle</legend>
@@ -172,7 +172,7 @@ function signup(plan: string, period: string) {
 
 <style>
   .pricing { padding-top: clamp(32px, 5vh, 56px); }
-  header { text-align: center; }
+  .intro { text-align: center; }
   h1 { margin: 14px auto 0; font-size: clamp(44px, 5.6vw, 70px); font-weight: 650; letter-spacing: -.05em; line-height: 1.1; text-wrap: balance; }
   .lead { margin: 12px auto 0; font-size: 20px; color: var(--muted); text-wrap: balance; }
   fieldset {

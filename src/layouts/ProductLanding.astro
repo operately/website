@@ -32,7 +32,7 @@ const schema = {
   image="/images/social/card-summary-large.png" twitterCardType="summary_large_image">
   <main class="isolate antialiased">
     <div class="wrap hero">
-      <header>
+      <div>
         <p class="label">{title}</p>
         <h1>{heading} <span class="editorial">{emphasis}</span></h1>
         <p class="lead">{lead}</p>
@@ -40,7 +40,7 @@ const schema = {
           <a class="button" href={signUpUrl}>Start free <ArrowRight size={19} aria-hidden="true" /></a>
           <a class="link" href="/pricing/">See pricing <ArrowRight size={18} aria-hidden="true" /></a>
         </div>
-      </header>
+      </div>
       <slot name="example" />
     </div>
 
