@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "operately-cli",
+      "type": "archive",
+      "description": "Manage Operately from the CLI: goals, OKRs, KPIs, projects, project templates, tasks, milestones, spaces, documents, discussions, check-ins, reviews, assignments, people, permissions, full-text search, document history, and Docs & Files. Use when operating an Operately workspace, automating startup/company operations, updating project status, tracking goal progress, managing async execution, or working with the open source company operating system.",
+      "url": "https://github.com/operately/skills/releases/download/v1.12.0/operately-cli-1.12.0-clawhub.zip",
+      "digest": "sha256:af17d12aa219c657d238ad140f9b25f99156bb35bc141e28ecb0364681027c7f"
+    }
+  ]
+}

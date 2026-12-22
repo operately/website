@@ -1,0 +1,13 @@
+# Advertise discovery on the homepage and canonical page URLs, excluding assets.
+/
+  Link: </llms.txt>; rel="describedby"; type="text/plain", </help/api/>; rel="service-doc", </.well-known/api-catalog>; rel="api-catalog", </.well-known/ai-catalog.json>; rel="ai-catalog"
+
+/*/
+  Link: </llms.txt>; rel="describedby"; type="text/plain", </help/api/>; rel="service-doc", </.well-known/api-catalog>; rel="api-catalog", </.well-known/ai-catalog.json>; rel="ai-catalog"
+
+/.well-known/api-catalog
+  Content-Type: application/linkset+json
+
+/.well-known/ai-catalog.json
+  Content-Type: application/ai-catalog+json
+  Cache-Control: public, max-age=3600
