@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { ArrowDown, ArrowRight, Expand, Plus } from "lucide-react";
+import { ArrowDown, ArrowRight, Plus } from "lucide-react";
 import Screenshot from "../../components/product/Screenshot.astro";
 import GetStarted from "../../components/product/GetStarted.astro";
 import Testimonial from "../../components/product/Testimonial.astro";
@@ -127,7 +127,6 @@ const schema = [
       </div>
       <Screenshot src="map" mobile="mobile-map" crop={[2560, 1404]} mobileCrop={[810, 1640]}
         alt="Northstar Digital’s Work Map showing team goals, projects, owners, progress, and three pinned KPIs" priority />
-      <a class="link full-map" href="/images/product/map.png" target="_blank" rel="noopener">View the full Work Map <Expand size={16} /></a>
     </div>
     <CompanyLogos />
     <Walkthrough />
@@ -203,7 +202,6 @@ const schema = [
   .map { width: min(1200px, 100% - 64px); position: relative; margin: 52px auto 0; text-align: center; }
   .map .note { position: absolute; top: -72px; left: 38px; font-size: 24px; }
   .map svg { position: absolute; left: 100%; top: 20px; }
-  .map .full-map { display: none; }
   .more { max-width: 1160px; padding-top: 86px; }
   .faq { max-width: 1160px; }
   .more-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
@@ -231,6 +229,5 @@ const schema = [
   }
   @media (max-width: 639px) {
     .map { max-width: 430px; }
-    .map .full-map { display: inline-flex; margin-top: 14px; }
   }
 </style>
