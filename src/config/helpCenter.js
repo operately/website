@@ -56,6 +56,8 @@ export default function helpCenterSidebar() {
           { label: "Introduction", link: "/help" },
           { label: "Features overview", link: "/help/features-overview" },
           { label: "Quick tour", link: "/help/quick-tour" },
+          { label: "Getting started with goals and OKRs", link: "/help/getting-started-with-goals" },
+          { label: "Getting started with projects", link: "/help/getting-started-with-projects" },
           { label: "Keyboard shortcuts", link: "/help/keyboard-shortcuts" },
         ],
       },

@@ -15,9 +15,9 @@
 
 - [Help center](https://operately.com/help/): Find step-by-step instructions for using Operately.
 - [Quick tour](https://operately.com/help/quick-tour/): Follow a goal through a project, its tasks and a weekly check-in.
-- [Create a goal](https://operately.com/help/create-goal/): Set an objective and choose who owns it.
+- [Getting started with goals and OKRs](https://operately.com/help/getting-started-with-goals/): Set a quarterly goal, measure a key result and check in monthly.
 - [Add targets](https://operately.com/help/add-targets-to-goal/): Measure key results for an OKR.
-- [Create a project](https://operately.com/help/create-project/): Start a standalone project or link it to a goal.
+- [Getting started with projects](https://operately.com/help/getting-started-with-projects/): Run a standalone project from the first task through weekly updates and a retrospective.
 - [Work Map](https://operately.com/help/work-map-overview/): Review how work connects across teams.
 - [KPIs](https://operately.com/help/intro-to-kpis/): Track ongoing metrics.
 
