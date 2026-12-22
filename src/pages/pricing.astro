@@ -2,6 +2,7 @@
 import { ArrowRight, HardDrive, Headphones, Users, Handshake, Plus } from "lucide-react";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/product.css";
+import "../styles/faq.css";
 
 const signUpUrl = import.meta.env.SIGN_UP_URL || import.meta.env.PUBLIC_SIGN_UP_URL || "https://app.operately.com/sign_up";
 const plans = [
@@ -197,7 +198,7 @@ function signup(plan: string, period: string) {
   }
   label:hover { color: var(--blue); }
   label:has(:checked) { background: white; color: #161b26; box-shadow: 0 1px 4px #161b2626; }
-  label:has(:focus-visible), main :is(a, summary):focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  label:has(:focus-visible), main a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
   .pricing fieldset .note { position: absolute; left: calc(100% + 12px); top: 2px; display: flex; align-items: center; gap: 8px; font-size: 24px; }
   .pricing:not(:has([value="yearly"]:checked)) .yearly,
   .pricing:has([value="yearly"]:checked) .monthly { display: none; }
@@ -225,21 +226,6 @@ function signup(plan: string, period: string) {
   .included strong { font-weight: 620; }
   .included a { flex: none; }
   .storage { text-align: center; font-size: 15px; margin-top: 18px; color: var(--muted); text-wrap: balance; }
-  .faq { display: grid; grid-template-columns: 34% 1fr; gap: 40px; padding-block: 96px; }
-  .faq .link { margin-top: 14px; }
-  details { border-bottom: 1px solid #161b2626; }
-  details:first-child { border-top: 1px solid #161b2626; }
-  summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; cursor: pointer; padding: 22px 0; list-style: none; font-size: 20px; letter-spacing: -.026em; font-weight: 590; }
-  summary::-webkit-details-marker { display: none; }
-  summary:hover, details p a { color: var(--blue); }
-  summary :global(svg) { flex: none; margin-right: 5px; color: var(--blue); stroke-width: 1.8; }
-  details[open] :global(svg) { transform: rotate(45deg); }
-  details[open] { padding-bottom: 24px; }
-  details[open] summary { padding-bottom: 10px; }
-  details p { color: var(--muted); font-size: 17px; line-height: 1.55; max-width: 64ch; text-wrap: pretty; }
-  details p + p { margin-top: 12px; }
-  details p a { text-decoration: underline; text-underline-offset: 3px; }
-  details p a:hover { color: #161b26; }
 
   @container (width < 890px) {
     .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -273,8 +259,6 @@ function signup(plan: string, period: string) {
   }
   @media (max-width: 959px) {
     .pricing { padding-top: 40px; }
-    .faq { grid-template-columns: 100%; padding-block: 64px; gap: 24px; }
-    .faq .link { margin-top: 8px; }
     fieldset { margin-bottom: 66px; }
     .pricing fieldset .note { top: calc(100% + 10px); left: 50%; transform: translateX(-50%) rotate(-2deg); font-size: 22px; }
     .note svg { position: absolute; left: 97%; bottom: 55%; width: 30px; transform: rotate(58deg); }
@@ -287,6 +271,5 @@ function signup(plan: string, period: string) {
     fieldset { margin-top: 22px; }
     label { min-height: 48px; }
     .storage { font-size: 16px; }
-    summary { font-size: 18px; }
   }
 </style>

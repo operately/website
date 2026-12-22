@@ -1,12 +1,13 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { ArrowDown, ArrowRight, Expand } from "lucide-react";
+import { ArrowDown, ArrowRight, Expand, Plus } from "lucide-react";
 import Screenshot from "../../components/product/Screenshot.astro";
 import GetStarted from "../../components/product/GetStarted.astro";
 import Testimonial from "../../components/product/Testimonial.astro";
 import Tour from "./Tour.astro";
 import Walkthrough from "./Walkthrough.astro";
 import "../../styles/product.css";
+import "../../styles/faq.css";
 import { getLatestRelease } from "../../utils/releases";
 import CompanyLogos from "./CompanyLogos.astro";
 
@@ -150,6 +151,35 @@ const schema = [
         </a>
       )}
     </section>
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+      <div>
+        <h2 class="heading" id="faq-title">Common questions</h2>
+        <a class="link" href="/contact/">Ask us a question <ArrowRight size={18} aria-hidden="true" /></a>
+      </div>
+      <div>
+        <details open>
+          <summary>Why switch from a spreadsheet or a Notion page? <Plus aria-hidden="true" /></summary>
+          <p>Operately gives you a ready-made management system. Goal tracking, project plans, task boards and check-ins work together from day one. You don’t have to build and maintain all those connections yourself.</p>
+        </details>
+        <details>
+          <summary>Do we have to move all our tasks into Operately? <Plus aria-hidden="true" /></summary>
+          <p>No. You can keep your current task board and <a href="/okr-software/">track goals in Operately</a>. Each month, the goal owner updates the numbers and explains what changed.</p>
+        </details>
+        <details>
+          <summary>Can we use Operately just for projects? <Plus aria-hidden="true" /></summary>
+          <p>Yes. Start with <a href="/help/getting-started-with-projects/">one project</a>, name the person in charge and assign the first few tasks. Goals and OKRs are optional.</p>
+        </details>
+        <details>
+          <summary>Is Operately free for small teams? <Plus aria-hidden="true" /></summary>
+          <p>Yes. Up to 10 people can use Operately Cloud for free, with no credit card required. If your team grows, <a href="/pricing/">paid plans</a> have one price for the whole team.</p>
+        </details>
+        <details>
+          <summary>Can we run Operately on our own servers? <Plus aria-hidden="true" /></summary>
+          <p>Yes. You can <a href="/self-hosted/">self-host the open source edition</a> for free with unlimited members. Your team handles updates and backups. If you’d prefer us to manage hosting, choose Operately Cloud.</p>
+        </details>
+      </div>
+    </section>
+
     <GetStarted>
       <Fragment slot="title">A management routine,<br /><span class="editorial">ready to use.</span></Fragment>
       Start with <a class="setup" href="/help/create-project/">a single project</a> or
@@ -174,7 +204,8 @@ const schema = [
   .map .note { position: absolute; top: -72px; left: 38px; font-size: 24px; }
   .map svg { position: absolute; left: 100%; top: 20px; }
   .map .full-map { display: none; }
-  .more { max-width: 1160px; padding-block: 86px; }
+  .more { max-width: 1160px; padding-top: 86px; }
+  .faq { max-width: 1160px; }
   .more-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
   .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 42px 40px; margin-block: 44px; }
   .release { display: flex; align-items: baseline; gap: 20px; font-size: 16px; padding-top: 24px; border-top: 1px solid var(--line); }
@@ -194,7 +225,7 @@ const schema = [
     .intro p { margin-top: 11px; padding-inline: 12px; font-size: 17px; line-height: 25px; text-wrap: balance; }
     .actions { margin-top: 24px; gap: 9px; }
     .map { width: calc(100% - 40px); margin-top: 36px; }
-    .more { padding-block: 56px; }
+    .more { padding-top: 56px; }
     .tools { grid-template-columns: 1fr; margin-block: 32px; }
     .release { flex-direction: column; gap: 6px; }
   }
